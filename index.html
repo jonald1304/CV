@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#162A22">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Jonathan López | Consultoría ejecutiva en riesgos, tecnología, prevención de fraude, analítica y gobierno de TI. Experiencia en banca y telecomunicaciones.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jonathan López — Strategy, Risk & Technology">
+  <meta property="og:description" content="From risk and technology to decisions that matter.">
+  <meta property="og:image" content="assets/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Jonathan López | Riesgo · Tecnología · Datos</title>
+  <script async src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+<div class="top-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
+<header class="site-header" id="siteHeader">
+  <div class="shell nav-wrap">
+    <a href="#inicio" class="brand" aria-label="Jonathan López — Inicio"><span class="brand-mark">JL<span>.</span></span><span class="brand-caption">JONATHAN LÓPEZ <small>EXECUTIVE PROFILE / 2026</small></span></a>
+    <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
+      <a href="#valor" data-i18n="nav.value">Valor</a><a href="#explorador" data-i18n="nav.visual">Explorador</a><a href="#trayectoria" data-i18n="nav.career">Trayectoria</a><a href="#experiencia" data-i18n="nav.experience">Experiencia</a><a href="#formacion" data-i18n="nav.education">Formación</a>
+    </nav>
+    <div class="nav-controls">
+      <div class="lang-choices" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-option" data-lang="auto" aria-label="Idioma automático según navegador">AUTO</button>
+        <button type="button" class="lang-option" data-lang="es">ES</button>
+        <button type="button" class="lang-option" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-button theme-button" id="themeToggle" aria-label="Cambiar tema" title="Theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.1A9 9 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z"/></svg></button>
+      <button type="button" class="icon-button hamburger" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+  <section class="hero" id="inicio" aria-labelledby="heroTitle">
+    <div class="hero-grid shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="hero.kicker">ESTRATEGIA / RIESGO / TECNOLOGÍA / DATOS</span></div>
+        <div class="hero-lens" data-i18n="hero.topline">VISIÓN EJECUTIVA CON FUNDAMENTO TÉCNICO</div>
+        <h1 id="heroTitle" data-i18n-html="hero.title">La claridad que <em>transforma</em> decisiones.</h1>
+        <p class="hero-lead" data-i18n="hero.summary">Conecto gobierno, analítica, tecnología y gestión de riesgos para comprender desafíos complejos y fortalecer decisiones estratégicas.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#valor"><span data-i18n="hero.cta">Explorar mi propuesta de valor</span><span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="assets/CV_Jonathan_Lopez_2026_Sin_Referencias.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.download">Ver CV actualizado</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-metrics" aria-label="Datos del perfil">
+          <div><strong>3</strong><span data-i18n="hero.fact1">LÍNEAS DE DEFENSA</span></div>
+          <div><strong>2</strong><span data-i18n="hero.fact2">MAESTRÍAS</span></div>
+          <div><strong>2016</strong><span data-i18n="hero.fact3">INICIO DE TRAYECTORIA DOCUMENTADA</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Retrato profesional">
+        <div class="photo-surround">
+          <div class="photo-decoration d-one"></div><div class="photo-decoration d-two"></div>
+          <div class="photo-panel"><img src="assets/jonathan-retrato.webp" alt="Retrato profesional de Jonathan López con blazer claro y camisa oscura" width="1000" height="1581" fetchpriority="high"></div>
+          <div class="photo-label"><span class="photo-label-mark">JL<span>.</span></span><span>JONATHAN LÓPEZ<br><small>RISK · TECHNOLOGY · DATA</small></span></div>
+          <div class="photo-side-note" aria-hidden="true">PERSPECTIVE / 01 — 2026</div>
+        </div>
+        <div class="floating-quote"><span class="quote-icon">“</span><span data-i18n="hero.quote">Entender el riesgo. Interpretar los datos. Fortalecer las decisiones.</span></div>
+      </div>
+    </div>
+    <a href="#valor" class="scroll-invite"><span class="scroll-line"></span><span data-i18n="hero.scroll">DESLIZA PARA EXPLORAR</span></a>
+  </section>
+  <section id="valor" class="value-section section-pad dark-section" aria-labelledby="valueTitle">
+    <div class="shell">
+      <div class="section-heading white-heading"><div><p class="section-index" data-i18n="value.eyebrow">01 / PROPUESTA DE VALOR</p><h2 id="valueTitle" data-i18n-html="value.title">Una perspectiva integral.<br><em>Cuatro conversaciones decisivas.</em></h2></div><p class="section-intro" data-i18n="value.intro">La experiencia aporta valor cuando responde a una decisión concreta del negocio. Selecciona una perspectiva directiva.</p></div>
+      <div class="audience-wrap">
+        <div class="audience-tabs" role="tablist" aria-label="Perspectiva directiva">
+          <button type="button" class="audience-tab active" data-audience="ceo" role="tab" aria-selected="true"><span class="tab-nr">01</span><span>CEO</span><span class="tab-arrow">↗</span></button>
+          <button type="button" class="audience-tab" data-audience="cio" role="tab" aria-selected="false"><span class="tab-nr">02</span><span>CIO / CTO</span><span class="tab-arrow">↗</span></button>
+          <button type="button" class="audience-tab" data-audience="cro" role="tab" aria-selected="false"><span class="tab-nr">03</span><span>CRO</span><span class="tab-arrow">↗</span></button>
+          <button type="button" class="audience-tab" data-audience="consulting" role="tab" aria-selected="false"><span class="tab-nr">04</span><span data-i18n="value.consulting">CONSULTORÍA</span><span class="tab-arrow">↗</span></button>
+        </div>
+        <div class="audience-content" id="audiencePanel" role="tabpanel" aria-live="polite"><p class="audience-num">PERSPECTIVE / 01</p><h3 id="audienceTitle"></h3><p id="audienceBody"></p><div class="audience-list" id="audienceTags"></div><a href="#experiencia" class="text-link"><span data-i18n="value.explore">Ver evidencia profesional</span><span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="value-rail">
+        <div><span class="value-sign">01</span><h3 data-i18n="value.rail1t">Riesgo con perspectiva</h3><p data-i18n="value.rail1b">Primera, segunda y tercera línea de defensa.</p></div>
+        <div><span class="value-sign">02</span><h3 data-i18n="value.rail2t">Tecnología con gobierno</h3><p data-i18n="value.rail2b">Controles, arquitectura y continuidad.</p></div>
+        <div><span class="value-sign">03</span><h3 data-i18n="value.rail3t">Datos con criterio</h3><p data-i18n="value.rail3b">Fraude, analítica y decisiones informadas.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="explorador" class="section-pad visual-section" aria-labelledby="exploreTitle">
+    <div class="shell">
+      <div class="section-heading"><div><p class="section-index" data-i18n="explore.eyebrow">02 / EXPLORADOR INTERACTIVO</p><h2 id="exploreTitle" data-i18n-html="explore.title">Una trayectoria.<br><em>Múltiples conexiones.</em></h2></div><p class="section-intro" data-i18n="explore.intro">Tres lecturas visuales de mi experiencia. Datos del CV 2026: conexiones profesionales, periodos documentados y ámbitos de aplicación, sin calificaciones subjetivas.</p></div>
+      <div class="chart-selector" role="tablist" aria-label="Visualizaciones">
+        <button class="chart-tab active" type="button" data-chart="network" role="tab" aria-selected="true"><span class="chart-tab-number">01</span><span data-i18n="explore.tab1">Red de capacidades</span><span class="chart-tab-icon">↗</span></button>
+        <button class="chart-tab" type="button" data-chart="timeline" role="tab" aria-selected="false"><span class="chart-tab-number">02</span><span data-i18n="explore.tab2">Línea de tiempo</span><span class="chart-tab-icon">↗</span></button>
+        <button class="chart-tab" type="button" data-chart="matrix" role="tab" aria-selected="false"><span class="chart-tab-number">03</span><span data-i18n="explore.tab3">Matriz de experiencia</span><span class="chart-tab-icon">↗</span></button>
+      </div>
+      <div class="chart-stage" id="chartStage">
+        <div class="chart-panel" id="panel-network" role="tabpanel">
+          <div class="chart-head"><div><p class="micro-label" data-i18n="graph.overline">SISTEMA DE CAPACIDADES</p><h3 data-i18n="graph.title">Lo que conecta mi experiencia</h3><p data-i18n="graph.subtitle">Selecciona un nodo, arrástralo o explora por dominio.</p></div><button class="mini-action" type="button" id="resetGraph" data-i18n="chart.reset">Restablecer vista</button></div>
+          <div class="network-layout"><div class="svg-surface graph-svg-wrap"><svg id="networkSvg" viewBox="0 0 840 520" role="img" aria-label="Red interactiva de capacidades profesionales" preserveAspectRatio="xMidYMid meet"></svg><div class="viz-mark">D3 / FORCE GRAPH</div></div><aside class="viz-detail" id="networkDetail" aria-live="polite"><span class="detail-kicker" id="netType"></span><h4 id="netTitle"></h4><p id="netDescription"></p><div id="netRelated" class="related-pills"></div></aside></div>
+          <div class="chart-footer"><span data-i18n="graph.note">Las conexiones representan relaciones entre capacidades indicadas en el CV; no son mediciones de competencia.</span><span class="tech-label">d3.forceSimulation · d3.drag · d3.zoom</span></div>
+        </div>
+        <div class="chart-panel hidden" id="panel-timeline" role="tabpanel">
+          <div class="chart-head"><div><p class="micro-label" data-i18n="timeline.overline">CRONOLOGÍA DOCUMENTADA</p><h3 data-i18n="timeline.title">Experiencia, en paralelo</h3><p data-i18n="timeline.subtitle">Explora roles corporativos, docencia y consultoría. Los periodos se superponen cuando así consta en el CV.</p></div><div class="filter-line" id="timelineFilters"><button type="button" class="filter-chip active" data-type="all" data-i18n="timeline.all">Todo</button><button type="button" class="filter-chip" data-type="corporate" data-i18n="timeline.corp">Corporativo</button><button type="button" class="filter-chip" data-type="academic" data-i18n="timeline.acad">Academia</button><button type="button" class="filter-chip" data-type="consulting" data-i18n="timeline.consult">Consultoría</button></div></div>
+          <div class="timeline-scroll" tabindex="0" aria-label="Desplaza horizontalmente para recorrer la cronología"><svg id="timelineSvg" role="img" aria-label="Línea de tiempo de experiencia profesional"></svg></div>
+          <div class="timeline-detail" id="timelineDetail" aria-live="polite"></div>
+          <div class="chart-footer"><span data-i18n="timeline.note">Fechas y entidades del CV 2026; “presente” es una continuidad declarada, no un resultado.</span><span class="tech-label">d3.scaleTime · d3.axisBottom · d3.transition</span></div>
+        </div>
+        <div class="chart-panel hidden" id="panel-matrix" role="tabpanel">
+          <div class="chart-head"><div><p class="micro-label" data-i18n="matrix.overline">TRAZABILIDAD DE EXPERIENCIA</p><h3 data-i18n="matrix.title">En qué contexto utilicé cada disciplina</h3><p data-i18n="matrix.subtitle">Cada marca corresponde a una actividad descrita explícitamente en el CV. Selecciona una celda con contenido.</p></div><div class="matrix-key"><span class="key-dot"></span><span data-i18n="matrix.key">Actividad documentada</span></div></div>
+          <div class="matrix-scroll" tabindex="0" aria-label="Desplaza horizontalmente para ver la matriz completa"><svg id="matrixSvg" role="img" aria-label="Matriz de organizaciones y ámbitos de experiencia"></svg></div>
+          <div class="matrix-detail" id="matrixDetail" aria-live="polite"></div>
+          <div class="chart-footer"><span data-i18n="matrix.note">Presencia documental, no puntuación, frecuencia ni nivel de dominio. Las celdas vacías no prueban ausencia de capacidad.</span><span class="tech-label">d3.scaleBand · d3.selection · d3.transition</span></div>
+        </div>
+      </div>
+      <div class="visual-legend"><span class="line-swatch"></span><span data-i18n="explore.disclosure">Visualizaciones construidas con datos del CV de 2026. Sin porcentajes ni resultados no verificados.</span></div>
+    </div>
+  </section>
+  <section class="section-pad career-section" id="trayectoria" aria-labelledby="careerTitle">
+    <div class="shell">
+      <div class="section-heading"><div><p class="section-index" data-i18n="career.eyebrow">03 / TRAYECTORIA</p><h2 id="careerTitle" data-i18n-html="career.title">Perspectiva que se construye<br><em>desde diferentes funciones.</em></h2></div><p class="section-intro" data-i18n="career.intro">La operación del fraude, su modelamiento analítico, la auditoría independiente y la capacitación ofrecen miradas complementarias del mismo desafío: crear organizaciones más confiables.</p></div>
+      <div class="career-grid" id="careerGrid"></div>
+    </div>
+  </section>
+  <section id="experiencia" class="section-pad evidence-section dark-section" aria-labelledby="evidenceTitle">
+    <div class="shell">
+      <div class="section-heading white-heading"><div><p class="section-index" data-i18n="cases.eyebrow">04 / EXPERIENCIA APLICADA</p><h2 id="evidenceTitle" data-i18n-html="cases.title">Del conocimiento técnico<br><em>al valor de negocio.</em></h2></div><p class="section-intro" data-i18n="cases.intro">Cuatro perspectivas respaldadas por actividades declaradas en mi trayectoria; sin revelar información confidencial ni atribuir resultados económicos no verificados.</p></div>
+      <div class="case-filter" id="caseFilters" role="group" aria-label="Filtrar experiencias"><button class="filter-chip active" type="button" data-filter="all" data-i18n="cases.all">Todo</button><button class="filter-chip" type="button" data-filter="fraud" data-i18n="cases.fraud">Fraude</button><button class="filter-chip" type="button" data-filter="risk" data-i18n="cases.risk">Riesgos y gobierno</button><button class="filter-chip" type="button" data-filter="data" data-i18n="cases.data">Analítica</button><button class="filter-chip" type="button" data-filter="consult" data-i18n="cases.consult">Consultoría</button></div>
+      <div class="case-grid" id="caseGrid"></div>
+    </div>
+  </section>
+  <section id="formacion" class="section-pad education-section" aria-labelledby="educationTitle">
+    <div class="shell">
+      <div class="section-heading"><div><p class="section-index" data-i18n="edu.eyebrow">05 / FORMACIÓN & CREDENCIALES</p><h2 id="educationTitle" data-i18n-html="edu.title">La experiencia evoluciona.<br><em>El aprendizaje también.</em></h2></div><p class="section-intro" data-i18n="edu.intro">Dos maestrías, ingeniería, especialización en nube y formación profesional continua en seguridad, analítica, fraude y gestión.</p></div>
+      <div class="education-layout"><div><h3 class="minor-heading" data-i18n="edu.degrees">Formación académica</h3><div class="degree-list" id="degreeList"></div></div><div><div class="cert-header"><h3 class="minor-heading" data-i18n="edu.cert">Certificaciones y formación complementaria</h3><span data-i18n="edu.certCount">10 registros documentados</span></div><div id="certGrid" class="cert-list"></div></div></div>
+      <div class="academic-note" data-i18n="edu.note">Las referencias a COBIT, CISA, PMP e IPMA describen marcos o conocimientos utilizados; no se presentan como certificaciones personales salvo que el CV indique una credencial concreta.</div>
+    </div>
+  </section>
+  <section id="contacto" class="contact-section" aria-labelledby="contactTitle">
+    <div class="shell contact-grid"><div><p class="section-index" data-i18n="contact.eyebrow">06 / CONVERSEMOS</p><h2 id="contactTitle" data-i18n-html="contact.title">Las grandes decisiones<br><em>empiezan con una conversación.</em></h2><p data-i18n="contact.body">Disponible para conversar sobre desafíos de consultoría, riesgos, tecnología, transformación y analítica en servicios financieros y organizaciones de distintos sectores.</p><div class="contact-actions"><a class="btn btn-light" href="mailto:jonald_13@hotmail.com?subject=Oportunidad%20profesional%20%E2%80%94%20Jonathan%20L%C3%B3pez"><span data-i18n="contact.email">Iniciar conversación</span><span>↗</span></a><a class="btn btn-outline-light" href="assets/CV_Jonathan_Lopez_2026_Sin_Referencias.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.cv">Consultar CV público</span><span>↓</span></a></div></div><div class="contact-identity"><span class="big-jl">JL<span>.</span></span><span>JONATHAN<br>LÓPEZ</span><div class="contact-identity-bottom"><span>RISK / DATA / TECHNOLOGY</span><a href="mailto:jonald_13@hotmail.com">jonald_13@hotmail.com</a></div></div></div>
+  </section>
+</main>
+<footer class="footer"><div class="shell footer-line"><span>© <span id="copyrightYear">2026</span> JONATHAN LÓPEZ</span><span data-i18n="footer.based">PERFIL PROFESIONAL · ECUADOR</span><span data-i18n="footer.privacy">Sitio estático · Sin cookies, rastreo ni formularios</span><a href="#inicio" data-i18n="footer.top">VOLVER ARRIBA ↑</a></div></footer>
+<div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true"><div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"><button id="closeModal" class="modal-close" type="button" aria-label="Cerrar">×</button><p class="micro-label" id="modalCategory"></p><h2 id="modalTitle"></h2><p class="modal-org" id="modalOrg"></p><div id="modalBlocks"></div></div></div>
+<div id="ariaStatus" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
