@@ -329,3 +329,34 @@ body{line-height:1.65}
 .specialty-option:is([aria-pressed="true"],:hover){background:var(--forest2);border-color:var(--forest2);color:#fff}
 #specialtyDescription{margin:10px 0 0;color:var(--muted);font-size:14px}
 @media(prefers-reduced-motion:reduce){.international-map-layer{transition:none}}
+
+/* Reading typography and compact-screen layout */
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.career-grid{gap:16px;align-items:stretch}
+.career-card{display:flex;flex-direction:column;padding:clamp(20px,2vw,30px);min-height:0}
+.career-card::after{content:none}
+.career-card:hover{transform:none;box-shadow:none}
+.career-card span.card-index{font:700 14px/1.45 var(--sans);color:var(--sage)}
+.career-card h3,.case-card h3,.degree h4,.case-modal h2{
+  font-family:var(--sans);font-weight:750;line-height:1.22;
+  letter-spacing:-.025em;text-wrap:balance
+}
+.career-card h3{font-size:clamp(21px,1.65vw,26px);margin:12px 0}
+.career-card p,.case-card p,.degree p,.modal-block p,.international-detail p{
+  font-size:16px;line-height:1.6
+}
+.career-card small{margin-top:auto;padding-top:19px;font:650 13px/1.45 var(--sans);letter-spacing:.01em;color:var(--muted)}
+.career-card.highlight{background:#213755;color:#fff}
+.career-card.highlight span.card-index,.career-card.highlight small{color:#cee2ff}
+.career-card.highlight p{color:#edf2f9}
+@media(max-width:700px){
+  .career-grid,.case-grid,.education-layout{grid-template-columns:minmax(0,1fr)}
+  .career-grid{gap:12px}
+  .career-card{padding:20px}
+  .career-card h3{font-size:22px}
+  .case-card h3{font-size:24px}
+  .hero-lead,.network-layout .viz-detail p,#specialtyDescription,.cert-item p{font-size:16px;line-height:1.6}
+  .section-heading h2,.contact-grid h2{font-size:clamp(39px,9vw,54px)}
+  .nav-cv,.icon-button,.map-views button,.country-option,.specialty-option,.filter-chip,.mini-action{min-height:44px}
+  .map-views button{min-width:44px}
+}
