@@ -44,3 +44,5 @@ Base documental: `JONATHAN LÓPEZ | LinkedIn 2026.pdf`, adjuntado por el propiet
 ## Pruebas
 
 Prueba funcional automatizada realizada sobre un documento de desarrollo con CSS y JS embebidos *solo para la prueba*, ya que el entorno de navegación automatizada impide abrir URLs locales. La versión entregada mantiene CSS/JS externos y CSP. Escenarios verificados: escritorio 1440×900 y móvil 390×844, español e inglés, modo automático, filtros, grafo y nodos, cronología, matriz, apertura/cierre modal, ausencia de errores JS y de desbordamiento horizontal. El modo SVG local fue probado; el acceso remoto a la biblioteca D3 no pudo validarse en esta red restringida.
+
+Mapa internacional: cartografía Natural Earth, distribuida por world-atlas 2.0.2, proyección Natural Earth de D3.

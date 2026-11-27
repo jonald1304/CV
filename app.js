@@ -11,7 +11,7 @@
   const elt=(tag,cls='',text='')=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
   const cvUrl='assets/CV_Jonathan_Lopez_2026_Sin_Referencias.pdf';
   const languageFromBrowser=()=>((navigator.languages?.[0]||navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
-  const state={choice:'auto',lang:languageFromBrowser(),theme:'light',role:'ceo',graphSelected:'decisions',graphSim:null,chart:'network',timelineFilter:'all',roleSelected:'corp',matrixSelected:null,caseFilter:'all',modalOpen:false,lastFocus:null};
+  const state={choice:'auto',lang:languageFromBrowser(),theme:'light',role:'ceo',graphSelected:'decisions',chart:'network',timelineFilter:'all',roleSelected:'corp',matrixSelected:null,allCases:false,modalOpen:false,lastFocus:null};
   const STR={
   es:{
     skip:'Saltar al contenido',
@@ -160,11 +160,6 @@
     {id:'cloud',parent:'tech',group:'tech',radius:24},{id:'security',parent:'tech',group:'tech',radius:24},{id:'api',parent:'tech',group:'tech',radius:24},
     {id:'projects',parent:'strategy',group:'strategy',radius:24},{id:'consulting',parent:'strategy',group:'strategy',radius:24},{id:'teaching',parent:'strategy',group:'strategy',radius:24}
   ];
-  const networkLinks=networkNodes.filter(n=>n.parent).map(n=>({source:n.parent,target:n.id})).concat([
-    {source:'fraud',target:'ml',cross:true},{source:'security',target:'controls',cross:true},{source:'consulting',target:'governance',cross:true},
-    {source:'projects',target:'cloud',cross:true},{source:'dashboards',target:'consulting',cross:true}
-  ]);
-  const networkPalette={center:'#234332',risk:'#8D9E69',data:'#9FAF92',tech:'#BCC9AA',strategy:'#D6B58C'};
   const domains=['fraud','risk','data','tech','projects','teaching'];
   const profiles={es:[
     {id:'fraudops',tag:'fraud',no:'01',sector:'TELECOMUNICACIONES',org:'Telefónica',title:'Fraude técnico y control preventivo',summary:'Supervisión operativa, diseño de controles y evaluación de riesgos de nuevos productos.',context:'La operación de telecomunicaciones requiere comprender y controlar riesgos de fraude técnico.',approach:'Liderazgo de la operación de fraude técnico, supervisión de procesos, coordinación con ARCOTEL y evaluación de riesgos de nuevos productos.',value:'Experiencia directa desde la gestión del fraude y el diseño de controles en un entorno operativo.'},
@@ -213,6 +208,42 @@
   ]};
   const shortTitles={es:{decisions:'Decisiones',risk:'Riesgos',data:'Datos',tech:'Tecnología',strategy:'Proyectos',fraud:'Fraude',controls:'Controles',governance:'Gobierno',ml:'Machine learning',dashboards:'Dashboards',bigdata:'Big Data',cloud:'Cloud',security:'Seguridad',api:'APIs',projects:'Proyectos',consulting:'Consultoría',teaching:'Docencia'},en:{decisions:'Decisions',risk:'Risk',data:'Data',tech:'Technology',strategy:'Projects',fraud:'Fraud',controls:'Controls',governance:'Governance',ml:'ML',dashboards:'Dashboards',bigdata:'Big Data',cloud:'Cloud',security:'Security',api:'APIs',projects:'Projects',consulting:'Consulting',teaching:'Teaching'}};
   const colors=()=>({ink:getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#192821',muted:getComputedStyle(document.documentElement).getPropertyValue('--muted').trim()||'#66736a',line:getComputedStyle(document.documentElement).getPropertyValue('--line').trim()||'#d6dbd0',sage:getComputedStyle(document.documentElement).getPropertyValue('--sage').trim()||'#7f9466'});
+  STR.es.graph.relatedCase='Ver caso relacionado';
+  STR.en.graph.relatedCase='View related case';
+  STR.es.cases.showAll='Ver más casos';
+  STR.en.cases.showAll='View more cases';
+  STR.es.cases.showLess='Ver solo los destacados';
+  STR.en.cases.showLess='Show featured cases';
+  STR.es.hero.specialty='Riesgos · Tecnología · Analítica';
+  STR.en.hero.specialty='Risk · Technology · Analytics';
+  STR.es.hero.download='Ver CV';
+  STR.en.hero.download='View résumé';
+  STR.es.hero.summary='Experiencia en banca y telecomunicaciones, con foco en auditoría de TI, prevención de fraude y análisis de datos.';
+  STR.en.hero.summary='Experience in banking and telecommunications, focused on IT audit, fraud prevention, and data analytics.';
+  STR.es.hero.cta='Ver experiencia';
+  STR.en.hero.cta='View experience';
+  STR.es.value.title='Áreas de aporte';
+  STR.en.value.title='How I contribute';
+  STR.es.explore.title='Explora mi experiencia';
+  STR.en.explore.title='Explore my experience';
+  STR.es.career.title='Trayectoria profesional';
+  STR.en.career.title='Career history';
+  STR.es.cases.title='Experiencia aplicada';
+  STR.en.cases.title='Selected work';
+  STR.es.edu.title='Formación';
+  STR.en.edu.title='Education';
+  STR.es.contact.title='Contacto';
+  STR.en.contact.title='Contact';
+  STR.es.contact.body='Conversemos sobre consultoría, riesgos, tecnología y analítica.';
+  STR.en.contact.body='Let’s discuss consulting, risk, technology, and analytics.';
+  STR.es.graph.title='Mapa de capacidades';
+  STR.en.graph.title='Capability map';
+  STR.es.graph.subtitle='Selecciona una capacidad para explorar sus conexiones.';
+  STR.en.graph.subtitle='Select a capability to explore its connections.';
+  STR.es.timeline.subtitle='Filtra por tipo de experiencia.';
+  STR.en.timeline.subtitle='Filter by type of experience.';
+  STR.es.matrix.subtitle='Selecciona una celda marcada para ver la actividad.';
+  STR.en.matrix.subtitle='Select a marked cell to see the activity.';
   function tr(key){return key.split('.').reduce((a,k)=>a?.[k],STR[state.lang])??key;}
   function setText(node,text){if(node)node.textContent=text;}
   function updateText(){document.documentElement.lang=state.lang;document.title=state.lang==='es'?'Jonathan López | Riesgos · Tecnología · Analítica':'Jonathan López | Risk · Technology · Analytics';
@@ -221,28 +252,318 @@
     $$('[data-lang]').forEach(b=>{const active=b.dataset.lang===state.choice;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
     const net=$('#networkSvg'),tim=$('#timelineSvg'),mat=$('#matrixSvg');net.setAttribute('aria-label',state.lang==='es'?'Red interactiva de capacidades profesionales':'Interactive professional capability network');tim.setAttribute('aria-label',state.lang==='es'?'Cronología de experiencia profesional':'Professional experience timeline');mat.setAttribute('aria-label',state.lang==='es'?'Matriz de organizaciones y experiencia':'Organizations and experience matrix');
     $('#menuToggle').setAttribute('aria-label',state.lang==='es'?'Abrir menú':'Open menu');$('#themeToggle').setAttribute('aria-label',state.lang==='es'?'Cambiar tema':'Toggle theme');}
-  function setLang(choice){state.choice=choice;state.lang=choice==='auto'?languageFromBrowser():choice;updateText();renderAudience();renderAllCharts();renderCareer();renderCases();renderEducation();if(state.modalOpen&&state.currentCase)showModal(state.currentCase,true);}
-  function renderAudience(){const p=tr('audiences.'+state.role),idx=['ceo','cio','cro','consulting'].indexOf(state.role)+1;setText($('#audienceTitle'),p.title);setText($('#audienceBody'),p.body);setText($('.audience-num'),'PERSPECTIVE / '+String(idx).padStart(2,'0'));const box=$('#audienceTags');box.replaceChildren(...p.tags.map(t=>elt('span','',t)));$$('.audience-tab').forEach(b=>{const a=b.dataset.audience===state.role;b.classList.toggle('active',a);b.setAttribute('aria-selected',String(a));});}
+  const countries={
+    pe:{es:'Perú',en:'Peru',region:'americas'},
+    co:{es:'Colombia',en:'Colombia',region:'americas'},
+    pa:{es:'Panamá',en:'Panama',region:'americas'},
+    us:{es:'Estados Unidos',en:'United States',region:'americas'},
+    es:{es:'España',en:'Spain',region:'europe'}
+  };
+  const internationalSpecialties=[
+    {es:['Riesgos tecnológicos y banca digital','Evaluación de riesgos en servicios financieros digitales y en la tecnología que los soporta.'],en:['Technology risk and digital banking','Assessment of risks in digital financial services and the technology that supports them.']},
+    {es:['Riesgo operativo y evaluación de controles','Evaluación del diseño y funcionamiento de controles en procesos bancarios.'],en:['Operational risk and control assessment','Assessment of how controls are designed and operate within banking processes.']},
+    {es:['Prevención y detección de fraude','Evaluación de controles preventivos y mecanismos de detección de operaciones inusuales.'],en:['Fraud prevention and detection','Assessment of preventive controls and mechanisms for detecting unusual activity.']},
+    {es:['Gobierno de tecnología','Evaluación de responsabilidades, decisiones y supervisión en la gestión de TI.'],en:['Technology governance','Assessment of responsibilities, decision-making and oversight in IT management.']},
+    {es:['Ciclo de vida del software','Evaluación de controles en el desarrollo, las pruebas y el despliegue de cambios.'],en:['Software development lifecycle','Assessment of controls across development, testing and change deployment.']}
+  ];
+  const mapViews={
+    world:{es:'Mundo',en:'World'},
+    americas:{es:'América',en:'Americas'},
+    europe:{es:'Europa',en:'Europe'}
+  };
+  let selectedCountry=null;
+  let selectedMapView='world';
+  let selectedSpecialty=0;
+
+  function setMapView(view){
+    selectedMapView=view;
+    $('.international-map').dataset.view=view;
+    $$('[data-map-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mapView===view)));
+    $$('.country-marker').forEach(button=>{
+      button.hidden=view!=='world'&&countries[button.dataset.country].region!==view;
+    });
+  }
+
+  function selectCountry(code){
+    selectedCountry=code;
+    const country=countries[code];
+    if(country&&selectedMapView!=='world'&&selectedMapView!==country.region)setMapView(country.region);
+    const es=state.lang==='es';
+    setText($('#countryName'),country?.[state.lang]??(es?'Cinco países':'Five countries'));
+    setText($('#countryWork'),country
+      ?(es?'Experiencia en revisión de entidades bancarias.':'Experience reviewing banking institutions.')
+      :(es?'Selecciona un país en el mapa o en la lista.':'Select a country on the map or in the list.'));
+    $$('[data-country]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.country===code)));
+  }
+
+  function selectSpecialty(index){
+    selectedSpecialty=index;
+    setText($('#specialtyDescription'),internationalSpecialties[index][state.lang][1]);
+    $$('[data-specialty]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.specialty)===index)));
+  }
+
+  function renderInternational(){
+    const es=state.lang==='es';
+    setText($('#internationalTitle'),es?'Experiencia internacional':'International experience');
+    setText($('#internationalNav'),es?'Internacional':'International');
+    setText($('#internationalIntro'),es?'Revisiones a entidades bancarias en cinco países de América y Europa.':'Banking institution reviews across five countries in the Americas and Europe.');
+    setText($('#specialtyTitle'),es?'Áreas de especialidad':'Areas of expertise');
+    $('#countryOptions').replaceChildren(...Object.entries(countries).map(([code,country])=>{
+      const button=elt('button','country-option',country[state.lang]);
+      button.type='button';
+      button.dataset.country=code;
+      button.addEventListener('click',()=>selectCountry(code));
+      return button;
+    }));
+    $$('.country-marker').forEach(button=>button.setAttribute('aria-label',countries[button.dataset.country][state.lang]));
+    $$('[data-map-view]').forEach(button=>setText(button,mapViews[button.dataset.mapView][state.lang]));
+    $('#specialtyOptions').replaceChildren(...internationalSpecialties.map((specialty,index)=>{
+      const button=elt('button','specialty-option',specialty[state.lang][0]);
+      button.type='button';
+      button.dataset.specialty=index;
+      button.addEventListener('click',()=>selectSpecialty(index));
+      return button;
+    }));
+    setMapView(selectedMapView);
+    selectCountry(selectedCountry);
+    selectSpecialty(selectedSpecialty);
+  }
+
+  function setLang(choice){state.choice=choice;state.lang=choice==='auto'?languageFromBrowser():choice;updateText();renderInternational();renderAllCharts();renderCareer();renderCases();renderEducation();if(state.modalOpen&&state.currentCase)showModal(state.currentCase,true);}
   function dateLabel(start,end){const dt=s=>{const [year,mon]=s.split('-').map(Number);return (state.lang==='es'?['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[mon-1]+' '+year;};return dt(start)+' — '+(end?dt(end):tr('timeline.present'));}
   function renderCareer(){const box=$('#careerGrid');box.replaceChildren();const order=['tele','bank','corp','gcc','utpl','espe'];order.forEach((id,i)=>{const role=roles.find(r=>r.id===id),card=elt('article','career-card'+(id==='corp'?' highlight':''));const nr=elt('span','card-index','0'+(i+1)+' / '+tr('orgNames.'+id));const h=elt('h3','',tr('roleNames.'+id));const p=elt('p','',tr('roleDetails.'+id));const dt=elt('small','',dateLabel(role.start,role.end));card.append(nr,h,p,dt);box.append(card);});}
-  function renderCases(){const box=$('#caseGrid');box.replaceChildren();const rows=profiles[state.lang].filter(x=>state.caseFilter==='all'||x.tag===state.caseFilter||(state.caseFilter==='fraud'&&x.id==='fraudmodel'));rows.forEach(c=>{const b=elt('button','case-card');b.type='button';b.setAttribute('aria-label',c.title);const top=elt('div','case-top');top.append(elt('span','case-number',c.no+' / '+c.org),elt('span','case-tag',c.sector));const mid=elt('div','case-body');mid.append(elt('h3','',c.title),elt('p','',c.summary));const foot=elt('div','case-bottom');foot.append(elt('span','',tr('cases.more')),elt('span','arrow','↗'));b.append(top,mid,foot);b.addEventListener('click',()=>showModal(c.id));box.append(b);});if(!rows.length)box.append(elt('p','case-empty',tr('cases.empty')));$$('#caseFilters button').forEach(b=>{const a=b.dataset.filter===state.caseFilter;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));});}
-  function showModal(id,preserveFocus=false){const c=profiles[state.lang].find(x=>x.id===id);if(!c)return;state.currentCase=id;if(!preserveFocus)state.lastFocus=document.activeElement;state.modalOpen=true;setText($('#modalCategory'),c.sector);setText($('#modalTitle'),c.title);setText($('#modalOrg'),c.org);const blocks=$('#modalBlocks');blocks.replaceChildren();[['challenge',c.context],['approach',c.approach],['value',c.value]].forEach(([key,text])=>{const block=elt('section','modal-block');block.append(elt('h3','',tr('cases.'+key)),elt('p','',text));blocks.append(block);});blocks.append(elt('p','modal-note',tr('cases.note')));$('#modalBackdrop').classList.remove('hidden');$('#modalBackdrop').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#caseModal').focus();}
+  function renderCases(){const box=$('#caseGrid');box.replaceChildren();const all=profiles[state.lang];const featured=['fraudops','fraudmodel'];const rows=state.allCases?all:featured.map(id=>all.find(item=>item.id===id));rows.forEach(c=>{const b=elt('button','case-card');b.type='button';b.setAttribute('aria-label',c.title);const top=elt('div','case-top');top.append(elt('span','case-number',c.org),elt('span','case-tag',c.sector));const mid=elt('div','case-body');mid.append(elt('h3','',c.title),elt('p','',c.summary));const foot=elt('div','case-bottom');foot.append(elt('span','',tr('cases.more')),elt('span','arrow','↗'));b.append(top,mid,foot);b.addEventListener('click',()=>showModal(c.id));box.append(b);});const toggle=$('#toggleCases');toggle.setAttribute('aria-expanded',String(state.allCases));setText(toggle,tr('cases.'+(state.allCases?'showLess':'showAll')));}
+  function fraudIllustration(){
+    const spanish=state.lang==='es';
+    const figure=elt('figure','fraud-illustration');
+    const stages=elt('div','fraud-stages');
+    const labels=spanish?['Datos','Señales','Tablero']:['Data','Signals','Dashboard'];
+    labels.forEach((label,index)=>{
+      const stage=elt('div','fraud-stage');
+      const graphic=svg('svg',{viewBox:'0 0 104 66','aria-hidden':'true'},stage);
+      if(index===0){
+        [20,32,44,56].forEach((y,i)=>{
+          svg('circle',{cx:19,cy:y,r:2.5,fill:'#81d9cf'},graphic);
+          svg('rect',{x:29,y:y-2,width:[52,38,58,45][i],height:4,rx:2,fill:'#a6c4ff'},graphic);
+        });
+      }else if(index===1){
+        svg('path',{d:'M10 48 L26 42 L40 47 L55 22 L69 38 L91 28',fill:'none',stroke:'#81d9cf','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'},graphic);
+        svg('circle',{class:'fraud-signal',cx:55,cy:22,r:5,fill:'#f0bd83'},graphic);
+      }else{
+        const scale=window.d3?.scaleLinear().domain([0,10]).range([0,44]);
+        [3,6,5,9].forEach((value,i)=>{
+          const height=scale?scale(value):4.4*value;
+          svg('rect',{class:'fraud-bar',x:15+i*21,y:56-height,width:12,height,rx:2,fill:i===3?'#81d9cf':'#a6c4ff'},graphic);
+        });
+        svg('path',{d:'M10 57 H96',stroke:'#647b9d'},graphic);
+      }
+      stage.append(elt('span','',label));
+      stages.append(stage);
+    });
+    const caption=elt('figcaption','',spanish
+      ?'Ejemplo ilustrativo con datos ficticios de cómo las señales de alerta llegan al tablero.'
+      :'Illustrative example using fictional data to show how alert signals reach a dashboard.');
+    figure.append(stages,caption);
+    return figure;
+  }
+
+  function showModal(id,preserveFocus=false){const c=profiles[state.lang].find(x=>x.id===id);if(!c)return;state.currentCase=id;if(!preserveFocus)state.lastFocus=document.activeElement;state.modalOpen=true;setText($('#modalCategory'),c.sector);setText($('#modalTitle'),c.title);setText($('#modalOrg'),c.org);const blocks=$('#modalBlocks');blocks.replaceChildren();if(id==='fraudmodel')blocks.append(fraudIllustration());[['challenge',c.context],['approach',c.approach],['value',c.value]].forEach(([key,text])=>{const block=elt('section','modal-block');block.append(elt('h3','',tr('cases.'+key)),elt('p','',text));blocks.append(block);});blocks.append(elt('p','modal-note',tr('cases.note')));$('#modalBackdrop').classList.remove('hidden');$('#modalBackdrop').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#caseModal').focus();}
   function closeModal(){state.modalOpen=false;$('#modalBackdrop').classList.add('hidden');$('#modalBackdrop').setAttribute('aria-hidden','true');document.body.style.overflow='';state.lastFocus?.focus?.();}
   function renderEducation(){const ds=$('#degreeList'),cs=$('#certGrid');ds.replaceChildren();cs.replaceChildren();education[state.lang].forEach(d=>{const item=elt('article','degree');item.append(elt('div','degree-year',d.year));const cont=elt('div');cont.append(elt('h4','',d.name),elt('p','degree-org',d.org),elt('p','',d.body));item.append(cont);ds.append(item);});certificates[state.lang].forEach(c=>{const item=elt('div','cert-item');const ct=elt('div');ct.append(elt('h4','',c[1]),elt('p','',c[2]));item.append(elt('div','cert-year',c[0]),ct,elt('span','cert-arrow','↗'));cs.append(item);});}
-  function renderNetworkDetail(){const current=networkNodes.find(n=>n.id===state.graphSelected)||networkNodes[0];setText($('#netType'),current.group==='center'?tr('labels.strategic'):current.radius===38?tr('labels.domain'):tr('labels.ability'));setText($('#netTitle'),tr('nodes.'+current.id+'.name'));setText($('#netDescription'),tr('nodes.'+current.id+'.desc'));const related=current.id==='decisions'?networkNodes.filter(n=>n.parent==='decisions'):networkNodes.filter(n=>n.parent===current.id);const ids=related.length?related.map(n=>n.id):[current.parent].filter(Boolean);$('#netRelated').replaceChildren(...ids.map(id=>elt('span','',tr('nodes.'+id+'.name'))));$$('.network-link').forEach(el=>{el.classList.toggle('highlight',el.dataset.source===current.id||el.dataset.target===current.id)});$$('.network-node').forEach(el=>{el.classList.toggle('selected',el.dataset.id===current.id);el.setAttribute('aria-pressed',String(el.dataset.id===current.id));});}
-  function selectNetwork(id){state.graphSelected=id;renderNetworkDetail();}
-  function renderNetwork(){if(state.graphSim){state.graphSim.stop();state.graphSim=null;}const root=$('#networkSvg');root.replaceChildren();const nodes=networkNodes.map(x=>({...x}));const links=networkLinks.map(x=>({...x}));const positions={decisions:[420,259],risk:[230,153],data:[600,153],tech:[225,358],strategy:[605,363],fraud:[80,100],controls:[78,188],governance:[195,53],ml:[733,78],dashboards:[770,165],bigdata:[612,46],cloud:[89,424],security:[81,333],api:[206,480],projects:[759,434],consulting:[771,326],teaching:[630,475]};nodes.forEach(n=>{[n.x,n.y]=positions[n.id];if(n.id==='decisions'){n.fx=420;n.fy=259;}});
-    const main=svg('g',{'class':'network-main'},root);const edges=svg('g',{'class':'network-edges'},main);const dots=svg('g',{'class':'network-dots'},main);const mapping={};nodes.forEach(n=>mapping[n.id]=n);
-    const lines=links.map(l=>{const el=svg('line',{'class':'network-link','data-source':l.source,'data-target':l.target,'stroke-width':l.cross?1:1.5,'stroke-dasharray':l.cross?'4 7':'0'},edges);return {element:el,link:l};});
-    const groups=nodes.map(n=>{const g=svg('g',{'class':'network-node'+(n.id==='decisions'?' central':''),'data-id':n.id,'role':'button','tabindex':'0','aria-label':tr('nodes.'+n.id+'.name')},dots);const color=networkPalette[n.group]||'#cddab4';svg('circle',{r:n.radius,fill:color,opacity:n.radius===24?.91:1},g);const txt=svg('text',{'class':'node-label',y:n.radius===24?46:5,'font-size':n.radius===24?11:12},g);txt.textContent=shortTitles[state.lang][n.id];g.addEventListener('click',()=>selectNetwork(n.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNetwork(n.id);}});return {element:g,node:n};});
-    function tick(){for(const {element,link} of lines){const a=mapping[typeof link.source==='object'?link.source.id:link.source],b=mapping[typeof link.target==='object'?link.target.id:link.target];element.setAttribute('x1',a.x);element.setAttribute('y1',a.y);element.setAttribute('x2',b.x);element.setAttribute('y2',b.y);}for(const {element,node}of groups){node.x=Math.max(node.radius+9,Math.min(831-node.radius,node.x));node.y=Math.max(node.radius+7,Math.min(515-node.radius-20,node.y));element.setAttribute('transform',`translate(${node.x},${node.y})`);}}
-    tick();state.graphSvg=root;
-    if(window.d3?.forceSimulation){const d3=window.d3;
-      const simulation=d3.forceSimulation(nodes).force('link',d3.forceLink(links).id(d=>d.id).distance(d=>d.cross?120:(d.source.id==='decisions'?180:113)).strength(d=>d.cross?.12:.65)).force('charge',d3.forceManyBody().strength(d=>d.id==='decisions'?-450:d.radius===38?-220:-110)).force('collide',d3.forceCollide().radius(d=>d.radius+19)).force('x',d3.forceX(420).strength(.055)).force('y',d3.forceY(255).strength(.04)).alphaDecay(.08).on('tick',tick);state.graphSim=simulation;
-      const drag=d3.drag().on('start',(event,n)=>{if(!event.active)simulation.alphaTarget(.22).restart();n.fx=n.x;n.fy=n.y;}).on('drag',(event,n)=>{n.fx=event.x;n.fy=event.y;}).on('end',(event,n)=>{if(!event.active)simulation.alphaTarget(0);if(n.id!=='decisions'){n.fx=null;n.fy=null;}});
-      groups.forEach(({element,node})=>{d3.select(element).datum(node).call(drag)});
-      const zoom=d3.zoom().scaleExtent([.65,1.7]).on('zoom',ev=>d3.select(main).attr('transform',ev.transform));d3.select(root).call(zoom).on('dblclick.zoom',null);state.graphZoom=zoom;
-    }else{state.graphZoom=null;}
+  const compactNetwork=matchMedia('(max-width: 640px)');
+  const networkIndex=new Map(networkNodes.map(node=>[node.id,node]));
+  const capabilityColors={risk:'#f0bd83',data:'#81d9cf',tech:'#a6c4ff',strategy:'#d5baff',center:'#eef3ff'};
+  const capabilityLinks=[
+    ['fraud','ml'],['controls','security'],['governance','consulting'],
+    ['cloud','projects'],['dashboards','consulting']
+  ];
+
+  function renderNetworkDetail(){
+    const current=networkIndex.get(state.graphSelected)||networkNodes[0];
+    const children=networkNodes.filter(node=>node.parent===current.id).map(node=>node.id);
+    const connected=capabilityLinks.filter(pair=>pair.includes(current.id)).map(pair=>pair.find(id=>id!==current.id));
+    const activeIds=new Set([current.id,current.parent,...children,...connected]);
+    const detail=$('#networkDetail');
+    detail.dataset.group=current.group;
+    setText($('#netType'),tr('labels.'+(current.group==='center'?'strategic':current.parent==='decisions'?'domain':'ability')));
+    setText($('#netTitle'),tr('nodes.'+current.id+'.name'));
+    setText($('#netDescription'),tr('nodes.'+current.id+'.desc'));
+
+    const caseByCapability={
+      fraud:'fraudops',data:'fraudmodel',ml:'fraudmodel',dashboards:'fraudmodel',
+      risk:'audit',tech:'audit',controls:'audit',governance:'audit',
+      security:'audit',consulting:'advisor',teaching:'advisor'
+    };
+    const relatedCase=caseByCapability[current.id];
+    const caseButton=$('#netCase');
+    caseButton.classList.toggle('hidden',!relatedCase);
+    caseButton.onclick=relatedCase?()=>showModal(relatedCase):null;
+
+    const ids=children.length?children:[current.parent,...connected].filter(Boolean);
+    $('#netRelated').replaceChildren(...ids.map(id=>{
+      const button=elt('button','capability-related',tr('nodes.'+id+'.name'));
+      button.type='button';
+      button.addEventListener('click',()=>{
+        selectNetwork(id);
+        document.querySelector('.network-node[data-id="'+id+'"]').focus({preventScroll:true});
+      });
+      return button;
+    }));
+
+    $$('.network-node').forEach(node=>{
+      const selected=node.dataset.id===current.id;
+      node.classList.toggle('selected',selected);
+      node.classList.toggle('muted-node',current.id!=='decisions'&&!activeIds.has(node.dataset.id));
+      node.setAttribute('aria-pressed',String(selected));
+    });
+    $$('.network-link').forEach(link=>{
+      const {source,target}=link.dataset;
+      const active=source===current.id||target===current.id;
+      link.classList.toggle('highlight',active);
+    });
+  }
+
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const motionEasing='cubic-bezier(.22,.72,.24,1)';
+
+  function animateMotion(element,frames,duration){
+    if(reducedMotion.matches||!element.animate)return;
+    element.getAnimations().filter(animation=>animation.id==='portfolio-motion').forEach(animation=>animation.cancel());
+    const animation=element.animate(frames,{duration,easing:motionEasing});
+    animation.id='portfolio-motion';
+  }
+
+  function selectNetwork(id){
+    if(state.graphSelected===id)return;
+    state.graphSelected=id;
+    renderNetworkDetail();
+    const root=$('#networkSvg');
+    root.querySelectorAll('.connection-trace').forEach(path=>path.remove());
+    if(reducedMotion.matches)return;
+    root.querySelectorAll('.network-link.highlight').forEach(path=>{
+      const trace=svg('path',{
+        class:'connection-trace',d:path.getAttribute('d'),stroke:path.getAttribute('stroke'),
+        pathLength:1,'aria-hidden':'true'
+      },path.parentNode);
+      if(path.dataset.target===id)trace.classList.add('reverse');
+      trace.addEventListener('animationend',()=>trace.remove(),{once:true});
+    });
+    animateMotion($('#networkDetail'),[{opacity:.72,transform:'translateY(4px)'},{opacity:1,transform:'none'}],250);
+  }
+
+  function applyTimelineFilter(button){
+    const type=button.dataset.type;
+    if(type===state.timelineFilter)return;
+    const previousRows=new Map($$('.timeline-row').map(row=>[row.dataset.role,row.getBoundingClientRect().top]));
+    state.timelineFilter=type;
+    $$('#timelineFilters button').forEach(filter=>{
+      const active=filter===button;
+      filter.classList.toggle('active',active);
+      filter.setAttribute('aria-pressed',String(active));
+    });
+    if(!roles.some(role=>role.id===state.roleSelected&&(type==='all'||role.type===type))){
+      state.roleSelected=roles.find(role=>role.type===type)?.id??roles[0].id;
+    }
+    renderTimeline();
+    $$('.timeline-row').forEach(row=>{
+      const previous=previousRows.get(row.dataset.role);
+      const delta=previous===undefined?8:previous-row.getBoundingClientRect().top;
+      animateMotion(row,[{transform:`translateY(${delta}px)`,opacity:previous===undefined?0:1},{transform:'none',opacity:1}],340);
+    });
+  }
+
+  function renderNetwork(){
+    const root=$('#networkSvg');
+    const compact=compactNetwork.matches;
+    const width=compact?360:960;
+    const height=compact?484:432;
+    const center=[width/2,compact?34:216];
+    const points=new Map([['decisions',{x:center[0],y:center[1],w:compact?138:142,h:46}]]);
+    const d3=window.d3;
+    const horizontal=d3?.linkHorizontal();
+    const vertical=d3?.linkVertical();
+    root.replaceChildren();
+    root.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    root.setAttribute('aria-label',state.lang==='es'?'Mapa interactivo de capacidades':'Interactive capability map');
+
+    const backdrop=svg('g',{'aria-hidden':'true'},root);
+    const edges=svg('g',{'aria-hidden':'true'},root);
+    const cards=svg('g',{},root);
+    const curve=(start,end,layout)=>{
+      const generator=layout==='vertical'?vertical:horizontal;
+      if(generator)return generator({source:start,target:end});
+      const midX=(start[0]+end[0])/2,midY=(start[1]+end[1])/2;
+      const handles=layout==='vertical'?`${start[0]} ${midY} ${end[0]} ${midY}`:`${midX} ${start[1]} ${midX} ${end[1]}`;
+      return `M ${start.join(' ')} C ${handles} ${end.join(' ')}`;
+    };
+    function edge(source,target,path,group,cross=false){
+      svg('path',{
+        class:cross?'network-link cross-link':'network-link',
+        'data-source':source,'data-target':target,stroke:capabilityColors[group],d:path
+      },edges);
+    }
+
+    if(!compact){
+      [98,117,137].forEach(radius=>svg('circle',{cx:center[0],cy:center[1],r:radius,class:'capability-orbit'},backdrop));
+    }
+    networkNodes.filter(node=>node.parent==='decisions').forEach((domain,index)=>{
+      const children=networkNodes.filter(node=>node.parent===domain.id);
+      const left=index%2===0;
+      const upper=index<2;
+      const side=left?-1:1;
+      const x=compact?(left?88:272):(left?286:674);
+      const y=compact?(upper?97:292):(upper?107:325);
+      const hubWidth=compact?150:138;
+      const leafWidth=compact?146:158;
+      const leafX=compact?x:(left?103:857);
+      points.set(domain.id,{x,y,w:hubWidth,h:42});
+
+      if(compact){
+        const lane=y-33;
+        edge('decisions',domain.id,`M ${center[0]} 57 V ${lane} H ${x} V ${y-21}`,domain.group);
+      }else{
+        edge('decisions',domain.id,curve([center[0]+side*71,center[1]],[x-side*hubWidth/2,y],'horizontal'),domain.group);
+      }
+
+      const range=compact?[y+47,y+137]:[y-61,y+61];
+      const scale=d3?.scalePoint().domain(children.map(node=>node.id)).range(range);
+      children.forEach((child,i)=>{
+        const childY=scale?scale(child.id):range[0]+i*(range[1]-range[0])/(children.length-1);
+        points.set(child.id,{x:leafX,y:childY,w:leafWidth,h:34});
+        if(compact){
+          const rail=x-leafWidth/2-9;
+          edge(domain.id,child.id,`M ${x-hubWidth/2} ${y} H ${rail} V ${childY} H ${x-leafWidth/2}`,domain.group);
+        }else{
+          edge(domain.id,child.id,curve([x+side*hubWidth/2,y],[leafX-side*leafWidth/2,childY],'horizontal'),domain.group);
+        }
+      });
+    });
+
+    capabilityLinks.forEach(([source,target])=>{
+      const a=points.get(source),b=points.get(target);
+      edge(source,target,curve([a.x,a.y],[b.x,b.y],compact?'vertical':'horizontal'),networkIndex.get(source).group,true);
+    });
+
+    networkNodes.forEach(node=>{
+      const {x,y,w,h}=points.get(node.id);
+      const type=node.id==='decisions'?'central':node.parent==='decisions'?'domain':'leaf';
+      const group=svg('g',{
+        class:`network-node ${type}`,transform:`translate(${x},${y})`,
+        'data-id':node.id,'data-group':node.group,role:'button',tabindex:'0',
+        'aria-label':tr('nodes.'+node.id+'.name')
+      },cards);
+      svg('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:8},group);
+      if(type==='domain')svg('circle',{cx:-w/2+16,cy:0,r:3.5,class:'capability-dot'},group);
+      const label=svg('text',{x:type==='domain'?5:0,y:1,'dominant-baseline':'middle'},group);
+      label.textContent=node.id==='strategy'?(state.lang==='es'?'Gestión':'Management'):shortTitles[state.lang][node.id];
+      group.addEventListener('click',()=>selectNetwork(node.id));
+      group.addEventListener('keydown',event=>{
+        if(event.key==='Enter'||event.key===' '){
+          event.preventDefault();
+          selectNetwork(node.id);
+        }
+      });
+    });
     renderNetworkDetail();
   }
   function dateObj(s){const [y,m]=s.split('-').map(Number);return new Date(y,m-1,1);}
@@ -252,28 +573,41 @@
     if(window.d3?.scaleTime){x=window.d3.scaleTime().domain([start,end]).range([left,right]);}else{x=dt=>left+(dt-start)/(end-start)*(right-left);}
     const axisY=height-48;
     for(let y=2016;y<=2026;y++){const xx=x(new Date(y,0,1));svg('line',{x1:xx,y1:top-25,x2:xx,y2:axisY,stroke:c.line,'stroke-dasharray':'2 7'},root);}
-    if(window.d3?.axisBottom){window.d3.select(root).append('g').attr('transform',`translate(0,${axisY})`).call(window.d3.axisBottom(x).ticks(window.d3.timeYear.every(1)).tickFormat(window.d3.timeFormat('%Y'))).call(g=>g.select('.domain').attr('stroke',c.line)).call(g=>g.selectAll('.tick line').attr('stroke',c.line)).call(g=>g.selectAll('.tick text').attr('fill',c.muted).style('font-family','monospace').style('font-size','11px'));}else{svg('line',{x1:left,y1:axisY,x2:right,y2:axisY,stroke:c.line},root);for(let year=2016;year<=2026;year++){const xx=x(new Date(year,0,1));let t=svg('text',{x:xx,y:axisY+22,'text-anchor':'middle',fill:c.muted,'font-size':11,'font-family':'monospace'},root);t.textContent=year;}}
-    data.forEach((r,i)=>{const yy=top+i*row;const x1=x(dateObj(r.start)),x2=x(r.end?dateObj(r.end):maxDate());const color={corporate:'#6C8F76',academic:'#A9BB96',consulting:'#C9AA86'}[r.type];let text=svg('text',{x:12,y:yy+15,fill:c.ink,'font-size':13,'font-weight':700},root);text.textContent=tr('orgNames.'+r.id);let name=svg('text',{x:12,y:yy+33,fill:c.muted,'font-size':11},root);name.textContent=tr('roleNames.'+r.id);svg('rect',{x:left,y:yy-2,width:right-left,height:43,fill:i%2?'transparent':'#7c9980',opacity:.035,'rx':3},root);
-      const group=svg('g',{'class':'timeline-bar','role':'button','tabindex':'0','aria-label':tr('orgNames.'+r.id)+' — '+dateLabel(r.start,r.end),'data-id':r.id},root);svg('rect',{x:x1,y:yy+4,width:Math.max(7,x2-x1),height:25,rx:5,fill:color,opacity:state.roleSelected===r.id?1:.82,stroke:state.roleSelected===r.id?'#c69c67':'none','stroke-width':3},group);
-      if(!r.end){svg('circle',{cx:x2,cy:yy+16.5,r:5,fill:'#f1e2c5',stroke:color,'stroke-width':2},group);}const label=svg('text',{x:Math.min(right-60,x1+9),y:yy+21,'font-size':10,fill:'#10231a','font-weight':800},group);label.textContent=r.start.slice(0,4);group.addEventListener('click',()=>{state.roleSelected=r.id;renderTimeline();});group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();state.roleSelected=r.id;renderTimeline();}});
+    if(window.d3?.axisBottom){window.d3.select(root).append('g').attr('transform',`translate(0,${axisY})`).call(window.d3.axisBottom(x).ticks(window.d3.timeYear.every(1)).tickFormat(window.d3.timeFormat('%Y'))).call(g=>g.select('.domain').attr('stroke',c.line)).call(g=>g.selectAll('.tick line').attr('stroke',c.line)).call(g=>g.selectAll('.tick text').attr('fill',c.muted).style('font-size','11px'));}else{svg('line',{x1:left,y1:axisY,x2:right,y2:axisY,stroke:c.line},root);for(let year=2016;year<=2026;year++){const xx=x(new Date(year,0,1));let t=svg('text',{x:xx,y:axisY+22,'text-anchor':'middle',fill:c.muted,'font-size':11},root);t.textContent=year;}}
+    data.forEach((r,i)=>{const yy=top+i*row;const lane=svg('g',{class:'timeline-row','data-role':r.id},root);const x1=x(dateObj(r.start)),x2=x(r.end?dateObj(r.end):maxDate());const color={corporate:'#82a9df',academic:'#a78bd1',consulting:'#d6ac79'}[r.type];let text=svg('text',{x:12,y:yy+15,fill:c.ink,'font-size':13,'font-weight':700},lane);text.textContent=tr('orgNames.'+r.id);let name=svg('text',{x:12,y:yy+33,fill:c.muted,'font-size':11},lane);name.textContent=tr('roleNames.'+r.id);svg('rect',{x:left,y:yy-2,width:right-left,height:43,fill:i%2?'transparent':'#5c83b7',opacity:.035,'rx':3},lane);
+      const group=svg('g',{'class':'timeline-bar','role':'button','tabindex':'0','aria-label':tr('orgNames.'+r.id)+' — '+dateLabel(r.start,r.end),'data-id':r.id},lane);svg('rect',{x:x1,y:yy+4,width:Math.max(7,x2-x1),height:25,rx:5,fill:color,opacity:state.roleSelected===r.id?1:.82,stroke:state.roleSelected===r.id?'#f0bd83':'none','stroke-width':3},group);
+      if(!r.end){svg('circle',{cx:x2,cy:yy+16.5,r:5,fill:'#edf4ff',stroke:color,'stroke-width':2},group);}const label=svg('text',{x:Math.min(right-60,x1+9),y:yy+21,'font-size':10,fill:'#142139','font-weight':800},group);label.textContent=r.start.slice(0,4);group.addEventListener('click',()=>{state.roleSelected=r.id;renderTimeline();});group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();state.roleSelected=r.id;renderTimeline();$('#timelineSvg .timeline-bar[data-id="'+r.id+'"]').focus({preventScroll:true});}});
     });updateTimelineDetail();}
   function updateTimelineDetail(){const r=roles.find(x=>x.id===state.roleSelected)||roles[0],container=$('#timelineDetail');container.replaceChildren();const meta=elt('p','detail-meta',tr('timeline.selected')+' · '+dateLabel(r.start,r.end));const h=elt('h4','',tr('roleNames.'+r.id)+' · '+tr('orgNames.'+r.id));const p=elt('p','',tr('roleDetails.'+r.id));container.append(meta,h,p);}
   function renderMatrix(){const root=$('#matrixSvg');root.replaceChildren();const c=colors();const width=1120,head=103,left=299,rowH=51,colW=130,cellGap=9,height=head+roles.length*rowH+36;root.setAttribute('width',width);root.setAttribute('height',height);root.setAttribute('viewBox',`0 0 ${width} ${height}`);
     let x,y;if(window.d3?.scaleBand){x=window.d3.scaleBand().domain(domains).range([left,left+domains.length*colW]).paddingInner(.07);y=window.d3.scaleBand().domain(roles.map(r=>r.id)).range([head,head+roles.length*rowH]).paddingInner(.11);}else{x=d=>left+domains.indexOf(d)*colW+3;x.bandwidth=()=>colW-7;y=id=>head+roles.findIndex(r=>r.id===id)*rowH+3;y.bandwidth=()=>rowH-6;}
     domains.forEach(d=>{const tx=x(d)+x.bandwidth()/2;const t=svg('text',{x:tx,y:60,'font-size':11,'font-weight':700,'text-anchor':'middle',fill:c.muted},root);const parts=tr('matrixDomains.'+d).split(' ');if(parts.length>2){parts.slice(0,2).forEach((str,idx)=>{const sp=svg('tspan',{x:tx,dy:idx?'14':'0'},t);sp.textContent=str;});}else{t.textContent=tr('matrixDomains.'+d);}});
     roles.forEach((r,i)=>{const cy=y(r.id);const nm=svg('text',{x:13,y:cy+17,'font-size':13,'font-weight':700,fill:c.ink},root);nm.textContent=tr('orgNames.'+r.id);const sub=svg('text',{x:13,y:cy+32,'font-size':10,fill:c.muted},root);sub.textContent=tr('roleNames.'+r.id);
-      domains.forEach(d=>{const yes=r.skills.includes(d),sel=state.matrixSelected===(r.id+'-'+d),xx=x(d);const g=svg('g',{'class':'matrix-cell','role':yes?'button':'img','tabindex':yes?'0':'-1','aria-label':tr('orgNames.'+r.id)+' / '+tr('matrixDomains.'+d)+(yes?' - '+tr('matrixEvidence.'+r.id+'-'+d):'')},root);const rect=svg('rect',{x:xx,y:cy,width:x.bandwidth(),height:y.bandwidth(),rx:5,fill:yes?'#7E986D':c.line,opacity:yes?(sel?1:.89):.21,stroke:sel?'#d4b28c':'none','stroke-width':sel?3:0},g);if(yes){svg('circle',{cx:xx+x.bandwidth()/2,cy:cy+y.bandwidth()/2,r:4,fill:'#eff6ed'},g);g.addEventListener('click',()=>{state.matrixSelected=r.id+'-'+d;renderMatrix();});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();state.matrixSelected=r.id+'-'+d;renderMatrix();}});if(window.d3?.select){window.d3.select(g).on('mouseover',()=>window.d3.select(rect).transition().duration(160).attr('opacity',1)).on('mouseout',()=>window.d3.select(rect).transition().duration(160).attr('opacity',sel?1:.89));}}});
+      domains.forEach(d=>{const yes=r.skills.includes(d),sel=state.matrixSelected===(r.id+'-'+d),xx=x(d);const g=svg('g',{'class':'matrix-cell','role':yes?'button':'img','tabindex':yes?'0':'-1','aria-label':tr('orgNames.'+r.id)+' / '+tr('matrixDomains.'+d)+(yes?' - '+tr('matrixEvidence.'+r.id+'-'+d):'')},root);const rect=svg('rect',{x:xx,y:cy,width:x.bandwidth(),height:y.bandwidth(),rx:5,fill:yes?'#5079b2':c.line,opacity:yes?(sel?1:.89):.21,stroke:sel?'#d4b28c':'none','stroke-width':sel?3:0},g);if(yes){svg('circle',{cx:xx+x.bandwidth()/2,cy:cy+y.bandwidth()/2,r:4,fill:'#f4f7ff'},g);g.addEventListener('click',()=>{state.matrixSelected=r.id+'-'+d;renderMatrix();});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();state.matrixSelected=r.id+'-'+d;renderMatrix();}});if(window.d3?.select){window.d3.select(g).on('mouseover',()=>window.d3.select(rect).transition().duration(160).attr('opacity',1)).on('mouseout',()=>window.d3.select(rect).transition().duration(160).attr('opacity',sel?1:.89));}}});
     });updateMatrixDetail();}
   function updateMatrixDetail(){const holder=$('#matrixDetail');holder.replaceChildren();if(!state.matrixSelected){holder.append(elt('p','',tr('matrix.choose')));return;}const [role,domain]=state.matrixSelected.split('-');const ev=tr('matrixEvidence.'+state.matrixSelected);holder.append(elt('p','detail-meta',tr('matrix.evidence')),elt('h4','',tr('orgNames.'+role)+' / '+tr('matrixDomains.'+domain)),elt('p','',ev));}
   function showChart(which){state.chart=which;$$('.chart-tab').forEach(b=>{const a=b.dataset.chart===which;b.classList.toggle('active',a);b.setAttribute('aria-selected',String(a));});$$('.chart-panel').forEach(p=>p.classList.toggle('hidden',p.id!=='panel-'+which));if(which==='network')renderNetwork();else if(which==='timeline')renderTimeline();else renderMatrix();}
   function renderAllCharts(){showChart(state.chart);}
   function setTheme(mode){state.theme=mode;document.documentElement.dataset.theme=mode;$('#themeToggle').setAttribute('aria-pressed',String(mode==='dark'));$('#themeToggle').title=mode==='dark'?'Light / Claro':'Dark / Oscuro';renderAllCharts();}
   function setupNav(){const h=$('#siteHeader'),pg=$('#scrollProgress'),navs=$$('#mainNav a');let scheduled=false;const onScroll=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;pg.style.width=(max>0?100*scrollY/max:0)+'%';h.classList.toggle('scrolled',scrollY>30);scheduled=false;});};window.addEventListener('scroll',onScroll,{passive:true});onScroll();const obs=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){navs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}}},{rootMargin:'-30% 0px -62% 0px',threshold:0});$$('main section[id]').forEach(s=>obs.observe(s));const btn=$('#menuToggle');btn.addEventListener('click',()=>{const isOpen=$('#mainNav').classList.toggle('open');btn.setAttribute('aria-expanded',String(isOpen));btn.setAttribute('aria-label',isOpen?(state.lang==='es'?'Cerrar menú':'Close menu'):(state.lang==='es'?'Abrir menú':'Open menu'));});navs.forEach(a=>a.addEventListener('click',()=>{$('#mainNav').classList.remove('open');btn.setAttribute('aria-expanded','false');}));}
-  function setupListeners(){$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));$('#themeToggle').addEventListener('click',()=>setTheme(state.theme==='light'?'dark':'light'));$$('.audience-tab').forEach(b=>b.addEventListener('click',()=>{state.role=b.dataset.audience;renderAudience();}));$$('.chart-tab').forEach(b=>b.addEventListener('click',()=>showChart(b.dataset.chart)));$$('#timelineFilters button').forEach(b=>b.addEventListener('click',()=>{state.timelineFilter=b.dataset.type;$$('#timelineFilters button').forEach(bb=>{const a=bb===b;bb.classList.toggle('active',a);bb.setAttribute('aria-pressed',String(a));});renderTimeline();}));$$('#caseFilters button').forEach(b=>b.addEventListener('click',()=>{state.caseFilter=b.dataset.filter;renderCases();}));$('#resetGraph').addEventListener('click',()=>{state.graphSelected='decisions';renderNetwork();});$('#closeModal').addEventListener('click',closeModal);$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal();});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.modalOpen)closeModal();if(e.key==='Tab'&&state.modalOpen){const btn=$('#closeModal');if(!e.shiftKey&&document.activeElement===btn){e.preventDefault();$('#caseModal').focus();}else if(e.shiftKey&&document.activeElement===$('#caseModal')){e.preventDefault();btn.focus();}}});
+  function setupListeners(){
+    $$('.country-marker').forEach(button=>button.addEventListener('click',()=>selectCountry(button.dataset.country)));
+    $$('[data-map-view]').forEach(button=>button.addEventListener('click',()=>{
+      const view=button.dataset.mapView;
+      setMapView(view);
+      if(selectedCountry&&view!=='world'&&countries[selectedCountry].region!==view)selectCountry(null);
+    }));
+    $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));$('#themeToggle').addEventListener('click',()=>setTheme(state.theme==='light'?'dark':'light'));$$('.chart-tab').forEach(b=>b.addEventListener('click',()=>showChart(b.dataset.chart)));$$('#timelineFilters button').forEach(b=>b.addEventListener('click',()=>applyTimelineFilter(b)));$('#toggleCases').addEventListener('click',()=>{state.allCases=!state.allCases;renderCases();if(state.allCases){$$('.case-card').slice(2).forEach(card=>animateMotion(card,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],320));}});$('#resetGraph').addEventListener('click',()=>{selectNetwork('decisions');});$('#closeModal').addEventListener('click',closeModal);$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal();});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.modalOpen)closeModal();if(e.key==='Tab'&&state.modalOpen){const btn=$('#closeModal');if(!e.shiftKey&&document.activeElement===btn){e.preventDefault();$('#caseModal').focus();}else if(e.shiftKey&&document.activeElement===$('#caseModal')){e.preventDefault();btn.focus();}}});
     if(matchMedia('(hover:hover) and (pointer:fine)').matches){const light=$('#cursorLight');window.addEventListener('pointermove',e=>{light.style.transform=`translate(${e.clientX-230}px,${e.clientY-230}px)`;},{passive:true});}
     const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.matches)state.theme='dark';document.documentElement.dataset.theme=state.theme;mq.addEventListener?.('change',e=>{if(!state.themeManuallySet)setTheme(e.matches?'dark':'light')});$('#themeToggle').addEventListener('click',()=>{state.themeManuallySet=true;});
-    window.addEventListener('load',()=>{if(window.d3?.forceSimulation&&!state.d3Ready){state.d3Ready=true;renderAllCharts();}});
+    reducedMotion.addEventListener?.('change',event=>{
+      if(!event.matches)return;
+      document.getAnimations().filter(animation=>animation.id==='portfolio-motion').forEach(animation=>animation.cancel());
+      $$('.connection-trace').forEach(path=>path.remove());
+    });
+    compactNetwork.addEventListener('change',()=>{if(state.chart==='network')renderNetwork();});
+    window.addEventListener('load',()=>{if(window.d3?.linkHorizontal&&!state.d3Ready){state.d3Ready=true;renderAllCharts();}});
   }
-  function init(){setText($('#copyrightYear'),'2026');updateText();setupListeners();setupNav();renderAudience();renderCareer();renderCases();renderEducation();renderAllCharts();}
+  function init(){setText($('#copyrightYear'),'2026');updateText();setupListeners();setupNav();renderInternational();renderCareer();renderCases();renderEducation();renderAllCharts();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
