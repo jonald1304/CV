@@ -19,25 +19,25 @@
     hero:{kicker:'ESTRATEGIA / RIESGO / TECNOLOGÍA / DATOS',topline:'VISIÓN EJECUTIVA CON FUNDAMENTO TÉCNICO',title:'La claridad que <em>transforma</em> decisiones.',summary:'Consultoría en gestión de riesgos, auditoría tecnológica, prevención de fraude y proyectos. Conecto la perspectiva de las tres líneas de defensa con tecnología y decisiones basadas en datos.',cta:'Explorar mi propuesta de valor',download:'Consultar CV actualizado',fact1:'LÍNEAS DE DEFENSA',fact2:'MAESTRÍAS',fact3:'INICIO DE TRAYECTORIA DOCUMENTADA',quote:'Entender el riesgo. Interpretar los datos. Fortalecer las decisiones.',scroll:'DESLIZA PARA EXPLORAR'},
     value:{eyebrow:'01 / PROPUESTA DE VALOR',title:'Una perspectiva integral.<br><em>Cuatro conversaciones decisivas.</em>',intro:'El conocimiento genera valor cuando responde a decisiones concretas. Selecciona una perspectiva directiva.',consulting:'CONSULTORÍA',explore:'Ver evidencia profesional',rail1t:'Riesgo con perspectiva',rail1b:'Experiencia desde las tres líneas de defensa.',rail2t:'Tecnología con gobierno',rail2b:'Controles, arquitectura y continuidad.',rail3t:'Datos con criterio',rail3b:'Fraude, analítica y decisiones informadas.'},
     explore:{eyebrow:'02 / EXPLORADOR INTERACTIVO',title:'Una trayectoria.<br><em>Múltiples conexiones.</em>',intro:'Tres lecturas visuales del CV 2026: relaciones entre capacidades, periodos documentados y ámbitos de aplicación. Sin porcentajes de dominio inventados.',tab1:'Red de capacidades',tab2:'Línea de tiempo',tab3:'Matriz de experiencia',disclosure:'Visualizaciones construidas con datos del CV de 2026. Sin porcentajes ni resultados no verificados.'},
-    graph:{overline:'SISTEMA DE CAPACIDADES',title:'Lo que conecta mi experiencia',subtitle:'Selecciona un nodo, arrástralo o explora por dominio.',note:'Las conexiones representan relaciones conceptuales derivadas del CV; no miden nivel de dominio.'},
+    graph:{overline:'SISTEMA DE CAPACIDADES',title:'Relación entre las áreas de experiencia',subtitle:'Selecciona un nodo, arrástralo o explora por dominio.',note:'Las conexiones representan relaciones conceptuales derivadas del CV; no miden nivel de dominio.'},
     chart:{reset:'Restablecer vista'},
     timeline:{overline:'CRONOLOGÍA DOCUMENTADA',title:'Experiencia, en paralelo',subtitle:'Explora roles corporativos, docencia y consultoría. Los periodos se superponen cuando así consta en el CV.',all:'Todo',corp:'Corporativo',acad:'Academia',consult:'Consultoría',note:'Fechas y organizaciones del CV de 2026. La extensión hasta «presente» refleja su declaración en ese documento.',selected:'SELECCIONADO',present:'Presente',hint:'Selecciona una barra para conocer el rol'},
     matrix:{overline:'TRAZABILIDAD DE EXPERIENCIA',title:'Dónde se encuentra cada disciplina',subtitle:'Las celdas marcadas corresponden a actividades expresamente descritas en el CV.',key:'Actividad documentada',note:'Presencia en el CV, no puntuación ni nivel de dominio. Una celda vacía no significa falta de competencia.',choose:'Selecciona una celda marcada para ver la actividad documentada',evidence:'ACTIVIDAD DOCUMENTADA'},
     career:{eyebrow:'03 / TRAYECTORIA',title:'Perspectiva que se construye<br><em>desde diferentes funciones.</em>',intro:'Operación del fraude, modelamiento analítico, auditoría independiente y formación: miradas complementarias para fortalecer el control y la toma de decisiones.'},
-    cases:{eyebrow:'04 / EXPERIENCIA APLICADA',title:'Del conocimiento técnico<br><em>al valor de negocio.</em>',intro:'Ámbitos profesionales respaldados por mi trayectoria. Sin revelar información confidencial ni atribuir resultados económicos no verificados.',all:'Todo',fraud:'Fraude',risk:'Riesgos y gobierno',data:'Analítica',consult:'Consultoría',more:'EXPLORAR EXPERIENCIA',challenge:'CONTEXTO / DESAFÍO',approach:'ACTIVIDADES DOCUMENTADAS',value:'VALOR PROFESIONAL',note:'Descripción profesional basada en el CV 2026; no constituye una medición de resultados.',empty:'No hay experiencias en este filtro.'},
+    cases:{eyebrow:'04 / EXPERIENCIA APLICADA',title:'Del conocimiento técnico<br><em>al valor de negocio.</em>',intro:'Ámbitos profesionales respaldados por su trayectoria. Sin revelar información confidencial ni atribuir resultados económicos no verificados.',all:'Todo',fraud:'Fraude',risk:'Riesgos y gobierno',data:'Analítica',consult:'Consultoría',more:'EXPLORAR EXPERIENCIA',challenge:'CONTEXTO / DESAFÍO',approach:'ACTIVIDADES DOCUMENTADAS',value:'VALOR PROFESIONAL',note:'Descripción profesional basada en el CV 2026; no constituye una medición de resultados.',empty:'No hay experiencias en este filtro.'},
     edu:{eyebrow:'05 / FORMACIÓN Y CREDENCIALES',title:'La experiencia evoluciona.<br><em>El aprendizaje también.</em>',intro:'Dos maestrías, ingeniería, formación en cloud y aprendizaje continuo en seguridad, datos, fraude y gobierno de TI.',degrees:'Formación académica',cert:'Certificaciones y formación complementaria',certCount:'10 registros documentados',note:'Las menciones a COBIT, CISA, PMP e IPMA describen marcos o conocimientos utilizados; no equivalen por sí solas a una certificación personal.'},
     contact:{eyebrow:'06 / CONVERSEMOS',title:'Las grandes decisiones<br><em>empiezan con una conversación.</em>',body:'Abierto a conversar sobre consultoría, riesgos, tecnología, transformación y analítica en organizaciones financieras y de otros sectores.',email:'Iniciar conversación',cv:'Consultar CV público'},
     footer:{based:'PERFIL PROFESIONAL · ECUADOR',privacy:'Sitio estático · Sin cookies, rastreo ni formularios',top:'VOLVER ARRIBA ↑'},
     labels:{strategic:'Perspectiva estratégica',domain:'Dominio',ability:'Capacidad',related:'Ámbitos relacionados',evidence:'Actividad documentada',now:'Actualidad',years:'Años',academic:'Docencia',corporate:'Corporativo',consulting:'Consultoría',person:'Profesional'},
     audiences:{
-      ceo:{title:'Convertir riesgos complejos en decisiones comprensibles.',body:'Mi experiencia en control interno, proyectos y líneas de defensa aporta un enfoque estructurado para identificar implicaciones operativas, regulatorias y de continuidad antes de decidir.',tags:['Gobernanza','Riesgos estratégicos','Transparencia','Decisiones basadas en datos']},
+      ceo:{title:'Convertir riesgos complejos en decisiones comprensibles.',body:'La experiencia de Jonathan en control interno, proyectos y líneas de defensa aporta un enfoque estructurado para identificar implicaciones operativas, regulatorias y de continuidad antes de decidir.',tags:['Gobernanza','Riesgos estratégicos','Transparencia','Decisiones basadas en datos']},
       cio:{title:'Alinear la tecnología con los resultados del negocio.',body:'Combino auditoría de TI, gestión de proyectos, arquitectura y cloud para evaluar dependencias, controles y condiciones de confiabilidad en iniciativas tecnológicas.',tags:['Gobierno de TI','Cloud y seguridad','Gestión de proyectos','Continuidad operativa']},
       cro:{title:'Comprender cómo aparece el fraude y cómo controlarlo.',body:'He trabajado en la operación de fraude técnico, el modelamiento analítico de fraude y la evaluación independiente de controles, con visibilidad de diferentes líneas de defensa.',tags:['Fraude','Controles','Modelamiento analítico','Resiliencia']},
-      consulting:{title:'Traducir conocimiento especializado en asesoría y formación.',body:'La consultoría y capacitación especializada que describe mi CV combina evaluación de riesgos, auditoría, seguridad y analítica para proponer enfoques prácticos alineados con los objetivos de las organizaciones.',tags:['Diagnóstico','Consultoría','Capacitación','Mejora de procesos']}
+      consulting:{title:'Traducir conocimiento especializado en asesoría y formación.',body:'La consultoría y capacitación especializada de Jonathan combina evaluación de riesgos, auditoría, seguridad y analítica para proponer enfoques prácticos alineados con los objetivos de las organizaciones.',tags:['Diagnóstico','Consultoría','Capacitación','Mejora de procesos']}
     },
     domains:{risk:'Riesgo y gobierno',data:'Datos y analítica',tech:'Tecnología',strategy:'Proyectos y liderazgo'},
     nodes:{
-      decisions:{name:'Decisiones informadas',desc:'Punto de convergencia entre riesgos, tecnología, datos y dirección de proyectos. Es la propuesta integradora declarada en mi perfil profesional.'},
+      decisions:{name:'Decisiones informadas',desc:'Punto de convergencia entre riesgos, tecnología, datos y dirección de proyectos. Es la propuesta integradora de su perfil profesional.'},
       risk:{name:'Riesgo y gobierno',desc:'Visión de las tres líneas de defensa, controles internos, auditoría de TI, prevención del fraude y cumplimiento.'},
       data:{name:'Datos y analítica',desc:'Modelamiento de fraude, aprendizaje automático, visualización de información y generación de análisis útiles para la dirección.'},
       tech:{name:'Tecnología',desc:'Gobierno de TI, gestión de servicios, arquitectura, seguridad, Azure, AWS y mecanismos tecnológicos.'},
@@ -56,7 +56,7 @@
       teaching:{name:'Docencia',desc:'Docencia universitaria y supervisión de tesis de posgrado.'}
     },
     matrixDomains:{fraud:'Fraude',risk:'Riesgos y gobierno',data:'Analítica',tech:'Tecnología',projects:'Proyectos',teaching:'Docencia'},
-    roleNames:{tele:'Prevención y Gestión de Fraude',puce:'Docencia universitaria',bank:'Modelamiento de Fraude',espe:'Supervisión de tesis',corp:'Auditoría y análisis de datos',utpl:'Docencia: fraude y gobernanza',gcc:'Consultoría y capacitación'},
+    roleNames:{tele:'Prevención y Gestión de Fraude',puce:'Docencia universitaria',bank:'Modelamiento de Fraude',espe:'Supervisión de tesis',corp:'Experto en Auditoría de Tecnología',utpl:'Docencia: fraude y gobernanza',gcc:'Consultoría y capacitación'},
     orgNames:{tele:'Telefónica',puce:'PUCE',bank:'Banco Pichincha',espe:'ESPE',corp:'Pichincha Corp',utpl:'UTPL',gcc:'Global Coaching & Consulting'},
     roleDetails:{
       tele:'Liderazgo de operaciones de fraude técnico, supervisión de procesos, diseño de controles y coordinación con ARCOTEL.',
@@ -82,25 +82,25 @@
     hero:{kicker:'STRATEGY / RISK / TECHNOLOGY / DATA',topline:'EXECUTIVE PERSPECTIVE, TECHNICAL FOUNDATION',title:'Clarity that <em>shapes</em> decisions.',summary:'Consulting across risk management, technology audit, fraud prevention, and projects. I connect the three lines of defense with technology and data-informed decision-making.',cta:'Explore my value proposition',download:'View latest résumé',fact1:'LINES OF DEFENSE',fact2:'MASTER’S DEGREES',fact3:'START OF DOCUMENTED CAREER',quote:'Understand the risk. Interpret the data. Strengthen the decision.',scroll:'SCROLL TO EXPLORE'},
     value:{eyebrow:'01 / VALUE PROPOSITION',title:'One integrated perspective.<br><em>Four strategic conversations.</em>',intro:'Expertise creates value when it answers real business decisions. Choose an executive perspective.',consulting:'CONSULTING',explore:'View professional evidence',rail1t:'Risk with perspective',rail1b:'Experience across the three lines of defense.',rail2t:'Technology with governance',rail2b:'Controls, architecture and continuity.',rail3t:'Data with judgment',rail3b:'Fraud, analytics and informed decisions.'},
     explore:{eyebrow:'02 / INTERACTIVE EXPLORER',title:'One career.<br><em>Multiple connections.</em>',intro:'Three visual perspectives on the 2026 résumé: capability relationships, documented career periods and areas of application. No invented proficiency percentages.',tab1:'Capability network',tab2:'Career timeline',tab3:'Experience matrix',disclosure:'Visualizations are based on the 2026 résumé. No invented percentages or unverified results.'},
-    graph:{overline:'CAPABILITY SYSTEM',title:'What connects my experience',subtitle:'Select a node, drag it or explore a domain.',note:'Edges represent conceptual relationships based on the résumé, not measured proficiency.'},
+    graph:{overline:'CAPABILITY SYSTEM',title:'How the areas of expertise connect',subtitle:'Select a node, drag it or explore a domain.',note:'Edges represent conceptual relationships based on the résumé, not measured proficiency.'},
     chart:{reset:'Reset view'},
     timeline:{overline:'DOCUMENTED TIMELINE',title:'Experience in parallel',subtitle:'Explore corporate roles, teaching and consulting. Periods overlap where documented.',all:'All',corp:'Corporate',acad:'Academic',consult:'Consulting',note:'Dates and organizations are taken from the 2026 résumé. “Present” reflects the status stated there.',selected:'SELECTED',present:'Present',hint:'Select a bar to explore the role'},
     matrix:{overline:'EXPERIENCE TRACEABILITY',title:'Where each discipline appears',subtitle:'Highlighted cells correspond to activities explicitly described in the résumé.',key:'Documented activity',note:'Résumé coverage, not a score or mastery level. Empty cells do not imply an absence of skills.',choose:'Select a highlighted cell for the documented activity',evidence:'DOCUMENTED ACTIVITY'},
     career:{eyebrow:'03 / CAREER',title:'Perspective developed<br><em>through distinct roles.</em>',intro:'Fraud operations, analytical modeling, independent audit and education offer complementary perspectives on strengthening governance and decisions.'},
-    cases:{eyebrow:'04 / APPLIED EXPERIENCE',title:'From technical knowledge<br><em>to business relevance.</em>',intro:'Professional areas supported by my career history, without disclosing confidential data or claiming unverified financial outcomes.',all:'All',fraud:'Fraud',risk:'Risk and governance',data:'Analytics',consult:'Consulting',more:'EXPLORE EXPERIENCE',challenge:'CONTEXT / CHALLENGE',approach:'DOCUMENTED ACTIVITIES',value:'PROFESSIONAL CONTRIBUTION',note:'Professional description based on the 2026 résumé; not a measured outcome.',empty:'No experiences match this filter.'},
+    cases:{eyebrow:'04 / APPLIED EXPERIENCE',title:'From technical knowledge<br><em>to business relevance.</em>',intro:'Professional areas supported by Jonathan’s career history, without disclosing confidential data or claiming unverified financial outcomes.',all:'All',fraud:'Fraud',risk:'Risk and governance',data:'Analytics',consult:'Consulting',more:'EXPLORE EXPERIENCE',challenge:'CONTEXT / CHALLENGE',approach:'DOCUMENTED ACTIVITIES',value:'PROFESSIONAL CONTRIBUTION',note:'Professional description based on the 2026 résumé; not a measured outcome.',empty:'No experiences match this filter.'},
     edu:{eyebrow:'05 / EDUCATION & CREDENTIALS',title:'Experience keeps evolving.<br><em>So does learning.</em>',intro:'Two master’s degrees, an engineering degree, cloud specialization and continuous learning in security, data, fraud and IT governance.',degrees:'Academic education',cert:'Certifications and additional training',certCount:'10 documented entries',note:'References to COBIT, CISA, PMP and IPMA indicate frameworks or related knowledge, not personal certifications unless explicitly listed as credentials in the résumé.'},
     contact:{eyebrow:'06 / LET’S CONNECT',title:'Meaningful decisions<br><em>start with a conversation.</em>',body:'Open to conversations about consulting, risk, technology, transformation and analytics in financial services and other sectors.',email:'Start a conversation',cv:'View public résumé'},
     footer:{based:'PROFESSIONAL PROFILE · ECUADOR',privacy:'Static site · No cookies, tracking or forms',top:'BACK TO TOP ↑'},
     labels:{strategic:'Strategic perspective',domain:'Domain',ability:'Capability',related:'Related areas',evidence:'Documented activity',now:'Present',years:'Years',academic:'Academic',corporate:'Corporate',consulting:'Consulting',person:'Professional'},
     audiences:{
-      ceo:{title:'Make complex risks understandable for better decisions.',body:'My experience in internal controls, projects and the three lines of defense supports a structured view of operational, regulatory and continuity implications before decisions are made.',tags:['Governance','Strategic risk','Transparency','Data-informed decisions']},
+      ceo:{title:'Make complex risks understandable for better decisions.',body:'Jonathan’s experience in internal controls, projects and the three lines of defense supports a structured view of operational, regulatory and continuity implications before decisions are made.',tags:['Governance','Strategic risk','Transparency','Data-informed decisions']},
       cio:{title:'Align technology with business outcomes.',body:'I connect IT audit, project management, architecture and cloud to assess dependencies, controls and confidence in technology initiatives.',tags:['IT governance','Cloud and security','Project management','Operational continuity']},
-      cro:{title:'Understand how fraud emerges and how it is controlled.',body:'I have worked across technical fraud operations, analytical fraud modeling and independent control assessment, giving me cross-line-of-defense visibility.',tags:['Fraud prevention','Controls','Analytical modeling','Resilience']},
-      consulting:{title:'Turn specialized expertise into consulting and training.',body:'My documented consulting and specialized training brings together risk, technology audit, security and analytics to develop practical approaches aligned with organizational goals.',tags:['Assessment','Consulting','Training','Process improvement']}
+      cro:{title:'Understand how fraud emerges and how it is controlled.',body:'Jonathan has worked in technical fraud operations, fraud modeling and independent control assessment.',tags:['Fraud prevention','Controls','Analytical modeling','Resilience']},
+      consulting:{title:'Turn specialized expertise into consulting and training.',body:'Jonathan’s consulting and specialized training brings together risk, technology audit, security and analytics to develop practical approaches aligned with organizational goals.',tags:['Assessment','Consulting','Training','Process improvement']}
     },
     domains:{risk:'Risk and governance',data:'Data and analytics',tech:'Technology',strategy:'Projects and leadership'},
     nodes:{
-      decisions:{name:'Informed decisions',desc:'Where risk, technology, analytics and project management converge. The unifying value proposition in my professional profile.'},
+      decisions:{name:'Informed decisions',desc:'Where risk, technology, analytics and project management converge. The unifying value proposition in Jonathan’s professional profile.'},
       risk:{name:'Risk and governance',desc:'Three lines of defense, internal controls, IT audit, fraud prevention and compliance.'},
       data:{name:'Data and analytics',desc:'Fraud modeling, machine learning, information visualization and executive-facing analysis.'},
       tech:{name:'Technology',desc:'IT governance, service management, architecture, information security, Azure and AWS.'},
@@ -119,7 +119,7 @@
       teaching:{name:'Teaching',desc:'University teaching and postgraduate thesis supervision.'}
     },
     matrixDomains:{fraud:'Fraud',risk:'Risk and governance',data:'Analytics',tech:'Technology',projects:'Projects',teaching:'Teaching'},
-    roleNames:{tele:'Fraud Prevention & Management',puce:'University teaching',bank:'Fraud Modeling',espe:'Thesis supervision',corp:'IT audit & data analysis',utpl:'Teaching: fraud & governance',gcc:'Consulting & training'},
+    roleNames:{tele:'Fraud Prevention & Management',puce:'University teaching',bank:'Fraud Modeling',espe:'Thesis supervision',corp:'Technology Audit Expert',utpl:'Teaching: fraud & governance',gcc:'Consulting & training'},
     orgNames:{tele:'Telefónica',puce:'PUCE',bank:'Banco Pichincha',espe:'ESPE',corp:'Pichincha Corp',utpl:'UTPL',gcc:'Global Coaching & Consulting'},
     roleDetails:{
       tele:'Led technical fraud operations, supervised processes, designed controls and coordinated with telecom regulator ARCOTEL.',
@@ -214,28 +214,36 @@
   STR.en.cases.showAll='View more cases';
   STR.es.cases.showLess='Ver solo los destacados';
   STR.en.cases.showLess='Show featured cases';
-  STR.es.hero.specialty='Riesgos · Tecnología · Analítica';
-  STR.en.hero.specialty='Risk · Technology · Analytics';
+  STR.es.hero.specialty="Gobierno y Transformación Tecnológica | Gestión de Portafolio y Proyectos | IA & Data | Riesgo y Auditoría TI | Banca";
+  STR.en.hero.specialty="Technology Governance & Transformation | Portfolio & Project Management | AI & Data | IT Risk & Audit | Banking";
   STR.es.hero.download='Ver CV';
   STR.en.hero.download='View résumé';
-  STR.es.hero.summary='Experiencia en banca y telecomunicaciones, con foco en auditoría de TI, prevención de fraude y análisis de datos.';
-  STR.en.hero.summary='Experience in banking and telecommunications, focused on IT audit, fraud prevention, and data analytics.';
-  STR.es.hero.cta='Ver experiencia';
-  STR.en.hero.cta='View experience';
+  STR.es.hero.summary="Soy consultor y auditor con más de 12 años de experiencia en gestión de riesgos, auditoría tecnológica, prevención de fraude y dirección de proyectos en los sectores financiero y de telecomunicaciones.";
+  STR.es.hero.profile1="Mi experiencia en la primera, segunda y tercera línea de defensa me permite conectar la estrategia con la tecnología, los riesgos, los controles y el gobierno para apoyar decisiones y llevar a cabo iniciativas de alto impacto.";
+  STR.es.hero.profile2="He participado en el diseño y la implementación de soluciones para fortalecer los controles, mejorar la eficiencia operativa, prevenir riesgos y fraude y tomar decisiones basadas en datos.";
+  STR.es.hero.profile3="Combino visión estratégica, análisis crítico, conocimiento tecnológico y liderazgo colaborativo para convertir riesgos y datos en decisiones concretas que fortalezcan la resiliencia de las organizaciones y generen valor sostenible.";
+  STR.en.hero.summary="I am a consultant and auditor with more than 12 years of experience in risk management, technology audit, fraud prevention and project management in financial services and telecommunications.";
+  STR.en.hero.profile1="My experience across the first, second and third lines of defense helps me connect strategy with technology, risk, controls and governance to support decisions and deliver high-impact initiatives.";
+  STR.en.hero.profile2="I have helped design and implement solutions to strengthen controls, improve operational efficiency, prevent risk and fraud, and support data-informed decisions.";
+  STR.en.hero.profile3="I combine strategic thinking, critical analysis, technical expertise and collaborative leadership to turn risk insights and data into decisions that strengthen organizational resilience and create lasting value.";
+  STR.es.hero.cta='Ver mis proyectos';
+  STR.es.nav.experience='Proyectos';
+  STR.en.nav.experience='Projects';
+  STR.en.hero.cta='View my projects';
   STR.es.value.title='Áreas de aporte';
-  STR.en.value.title='How I contribute';
-  STR.es.explore.title='Explora mi experiencia';
-  STR.en.explore.title='Explore my experience';
+  STR.en.value.title='Areas of contribution';
+  STR.es.explore.title='Áreas de experiencia';
+  STR.en.explore.title='Explore the experience';
   STR.es.career.title='Trayectoria profesional';
   STR.en.career.title='Career history';
-  STR.es.cases.title='Experiencia aplicada';
+  STR.es.cases.title='Muestras de trabajo';
   STR.en.cases.title='Selected work';
   STR.es.edu.title='Formación';
   STR.en.edu.title='Education';
   STR.es.contact.title='Contacto';
   STR.en.contact.title='Contact';
-  STR.es.contact.body='Conversemos sobre consultoría, riesgos, tecnología y analítica.';
-  STR.en.contact.body='Let’s discuss consulting, risk, technology, and analytics.';
+  STR.es.contact.body='Contacto para consultoría, riesgos, tecnología y analítica.';
+  STR.en.contact.body='Contact for consulting, risk, technology and analytics.';
   STR.es.graph.title='Mapa de capacidades';
   STR.en.graph.title='Capability map';
   STR.es.graph.subtitle='Selecciona una capacidad para explorar sus conexiones.';
@@ -289,9 +297,9 @@
     const country=countries[code];
     if(country&&selectedMapView!=='world'&&selectedMapView!==country.region)setMapView(country.region);
     const es=state.lang==='es';
-    setText($('#countryName'),country?.[state.lang]??(es?'Cinco países':'Five countries'));
+    setText($('#countryName'),country?.[state.lang]??(es?'Países donde revisé entidades bancarias':'Countries where I reviewed banking institutions'));
     setText($('#countryWork'),country
-      ?(es?'Experiencia en revisión de entidades bancarias.':'Experience reviewing banking institutions.')
+      ?(es?'Realicé auditorías en entidades bancarias de '+country.es+' para identificar riesgos tecnológicos y evaluar los controles que los mitigan.':'I conducted audits at banking institutions in '+country.en+' to identify technology risks and assess the controls that mitigate them.')
       :(es?'Selecciona un país en el mapa o en la lista.':'Select a country on the map or in the list.'));
     $$('[data-country]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.country===code)));
   }
@@ -331,43 +339,202 @@
 
   function setLang(choice){state.choice=choice;state.lang=choice==='auto'?languageFromBrowser():choice;updateText();renderInternational();renderAllCharts();renderCareer();renderCases();renderEducation();if(state.modalOpen&&state.currentCase)showModal(state.currentCase,true);}
   function dateLabel(start,end){const dt=s=>{const [year,mon]=s.split('-').map(Number);return (state.lang==='es'?['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[mon-1]+' '+year;};return dt(start)+' — '+(end?dt(end):tr('timeline.present'));}
-  function renderCareer(){const box=$('#careerGrid');box.replaceChildren();const order=['tele','bank','corp','gcc','utpl','espe'];order.forEach((id,i)=>{const role=roles.find(r=>r.id===id),card=elt('article','career-card'+(id==='corp'?' highlight':''));const nr=elt('span','card-index',tr('orgNames.'+id));const h=elt('h3','',tr('roleNames.'+id));const p=elt('p','',tr('roleDetails.'+id));const dt=elt('small','',dateLabel(role.start,role.end));card.append(nr,h,p,dt);box.append(card);});}
-  function renderCases(){const box=$('#caseGrid');box.replaceChildren();const all=profiles[state.lang];const featured=['fraudops','fraudmodel'];const rows=state.allCases?all:featured.map(id=>all.find(item=>item.id===id));rows.forEach(c=>{const b=elt('button','case-card');b.type='button';b.setAttribute('aria-label',c.title);const top=elt('div','case-top');top.append(elt('span','case-number',c.org),elt('span','case-tag',c.sector));const mid=elt('div','case-body');mid.append(elt('h3','',c.title),elt('p','',c.summary));const foot=elt('div','case-bottom');foot.append(elt('span','',tr('cases.more')),elt('span','arrow','↗'));b.append(top,mid,foot);b.addEventListener('click',()=>showModal(c.id));box.append(b);});const toggle=$('#toggleCases');toggle.setAttribute('aria-expanded',String(state.allCases));setText(toggle,tr('cases.'+(state.allCases?'showLess':'showAll')));}
-  function fraudIllustration(){
-    const spanish=state.lang==='es';
-    const figure=elt('figure','fraud-illustration');
-    const stages=elt('div','fraud-stages');
-    const labels=spanish?['Datos','Señales','Tablero']:['Data','Signals','Dashboard'];
-    labels.forEach((label,index)=>{
-      const stage=elt('div','fraud-stage');
-      const graphic=svg('svg',{viewBox:'0 0 104 66','aria-hidden':'true'},stage);
-      if(index===0){
-        [20,32,44,56].forEach((y,i)=>{
-          svg('circle',{cx:19,cy:y,r:2.5,fill:'#81d9cf'},graphic);
-          svg('rect',{x:29,y:y-2,width:[52,38,58,45][i],height:4,rx:2,fill:'#a6c4ff'},graphic);
-        });
-      }else if(index===1){
-        svg('path',{d:'M10 48 L26 42 L40 47 L55 22 L69 38 L91 28',fill:'none',stroke:'#81d9cf','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'},graphic);
-        svg('circle',{class:'fraud-signal',cx:55,cy:22,r:5,fill:'#f0bd83'},graphic);
-      }else{
-        const scale=window.d3?.scaleLinear().domain([0,10]).range([0,44]);
-        [3,6,5,9].forEach((value,i)=>{
-          const height=scale?scale(value):4.4*value;
-          svg('rect',{class:'fraud-bar',x:15+i*21,y:56-height,width:12,height,rx:2,fill:i===3?'#81d9cf':'#a6c4ff'},graphic);
-        });
-        svg('path',{d:'M10 57 H96',stroke:'#647b9d'},graphic);
-      }
-      stage.append(elt('span','',label));
-      stages.append(stage);
-    });
-    const caption=elt('figcaption','',spanish
-      ?'Ejemplo ilustrativo con datos ficticios de cómo las señales de alerta llegan al tablero.'
-      :'Illustrative example using fictional data to show how alert signals reach a dashboard.');
-    figure.append(stages,caption);
-    return figure;
+  function renderCareer(){const box=$('#careerGrid');box.replaceChildren();const order=['corp','gcc','utpl','espe','bank','tele'];order.forEach((id,i)=>{const role=roles.find(r=>r.id===id),card=elt('article','career-card'+(id==='corp'?' highlight':''));const nr=elt('span','card-index',tr('orgNames.'+id));const h=elt('h3','',tr('roleNames.'+id));const p=elt('p','',tr('roleDetails.'+id));const dt=elt('small','',dateLabel(role.start,role.end));card.append(nr,h,p,dt);box.append(card);});}
+  const casePictures={
+    fraudops:'assets/muestra-fraude-telefonia.webp',
+    advisor:'assets/muestra-coaching.webp'
+  };
+
+  function dashboardSample(expanded,es){
+    const panel=elt('section','project-panel');
+    panel.append(elt('strong','project-panel-title',es?'Monitoreo de fraude transaccional':'Transaction fraud monitoring'));
+    const filters=elt('div','project-tabs');
+    const metrics=elt('div','project-metrics');
+    const breakdown=elt('div','project-breakdown');
+    breakdown.setAttribute('aria-live','polite');
+    const views=es?['Supervisión de alertas','Patrones detectados']:['Alert oversight','Detected patterns'];
+    const data=[
+      {metrics:es?[['Alertas generadas','120'],['Fraudes confirmados','24'],['Atención media','6 h']]:[['Alerts generated','120'],['Confirmed fraud','24'],['Avg. handling','6 h']],
+        rows:es?[['En revisión',18],['Revisadas',102]]:[['In review',18],['Reviewed',102]],unit:es?'Estado de las alertas':'Alert status'},
+      {metrics:es?[['Casos confirmados','24'],['Patrones','2']]:[['Confirmed cases','24'],['Patterns','2']],
+        rows:es?[['Patrón A',15],['Patrón B',9]]:[['Pattern A',15],['Pattern B',9]],unit:es?'Casos confirmados por patrón':'Confirmed cases by pattern'}
+    ];
+    function select(index){
+      const view=data[index];
+      [...filters.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+      metrics.replaceChildren(...view.metrics.map(([label,value])=>{
+        const item=elt('div','project-kpi');
+        item.append(elt('strong','',value),elt('span','',label));
+        return item;
+      }));
+      const table=elt('table','project-table');
+      table.append(elt('caption','',view.unit));
+      const body=elt('tbody');
+      view.rows.forEach(([label,value])=>{
+        const row=elt('tr');
+        const labelCell=elt('th','',label);
+        labelCell.scope='row';
+        const chartCell=elt('td','project-chart-cell');
+        const bar=elt('progress','');
+        bar.max=view.rows.reduce((total,item)=>total+item[1],0);
+        bar.value=value;
+        bar.setAttribute('aria-label',label);
+        chartCell.append(bar);
+        row.append(labelCell,chartCell,elt('td','project-table-value',String(value)));
+        body.append(row);
+      });
+      table.append(body);
+      breakdown.replaceChildren(table);
+    }
+    if(expanded){
+      filters.setAttribute('role','group');
+      filters.setAttribute('aria-label',es?'Vista del tablero':'Dashboard view');
+      views.forEach((label,index)=>{
+        const button=elt('button','',label);
+        button.type='button';
+        if(index===views.length-1)button.classList.add('sample-last');
+        button.addEventListener('click',()=>select(index));
+        filters.append(button);
+      });
+      panel.append(filters);
+    }
+    panel.append(metrics,breakdown,elt('small','project-note',es?'SQL Server · Power BI · Datos de ejemplo':'SQL Server · Power BI · Sample data'));
+    select(0);
+    return panel;
   }
 
-  function showModal(id,preserveFocus=false){const c=profiles[state.lang].find(x=>x.id===id);if(!c)return;state.currentCase=id;if(!preserveFocus)state.lastFocus=document.activeElement;state.modalOpen=true;setText($('#modalCategory'),c.sector);setText($('#modalTitle'),c.title);setText($('#modalOrg'),c.org);const blocks=$('#modalBlocks');blocks.replaceChildren();if(id==='fraudmodel')blocks.append(fraudIllustration());[['challenge',c.context],['approach',c.approach],['value',c.value]].forEach(([key,text])=>{const block=elt('section','modal-block');block.append(elt('h3','',tr('cases.'+key)),elt('p','',text));blocks.append(block);});blocks.append(elt('p','modal-note',tr('cases.note')));$('#modalBackdrop').classList.remove('hidden');$('#modalBackdrop').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#caseModal').focus();}
+  function reportSample(es){
+    const panel=elt('section','project-panel');
+    panel.append(elt('strong','project-panel-title',es?'Informe de hallazgos':'Findings report'));
+    const rows=es?[
+      ['Prioritario','Accesos incompatibles con el cargo','Revisar permisos y reforzar la aprobación'],
+      ['En seguimiento','Cambios sin pruebas completas','Completar las pruebas antes del despliegue'],
+      ['Validado','Revisión de accesos aplicada','Comprobar que opere según lo previsto']
+    ]:[
+      ['Priority','Access inconsistent with job duties','Review permissions and strengthen approvals'],
+      ['In progress','Changes without complete testing','Complete tests before deployment'],
+      ['Verified','Access review in place','Check that it operates as intended']
+    ];
+    const list=elt('ul','project-findings');
+    rows.forEach(([status,title,action],i)=>{
+      const item=elt('li','');
+      const label=elt('span','project-status '+['critical','pending','verified'][i],status);
+      const copy=elt('div','');
+      copy.append(elt('strong','',title),elt('span','',action));
+      item.append(label,copy);
+      list.append(item);
+    });
+    panel.append(list,elt('small','project-note',es?'Ejemplo de semaforización':'Illustrative status report'));
+    return panel;
+  }
+
+  function sampleVisual(id,expanded){
+    const es=state.lang==='es';
+    if(id==='fraudmodel')return dashboardSample(expanded,es);
+    if(id==='audit')return reportSample(es);
+    const picture=elt('figure','project-photo');
+    const img=elt('img');
+    img.src=casePictures[id];
+    img.loading='lazy';
+    img.width=1200;
+    img.height=675;
+    const telecom=id==='fraudops';
+    img.alt=es?(telecom?'Consola de investigación con relaciones entre eventos y casos':'Instructor capacitando a un grupo de profesionales durante un taller'):(telecom?'Investigation console showing relationships between events and cases':'Instructor training a group of professionals during a workshop');
+    picture.append(img,elt('figcaption','project-note',es?(telecom?'Recreación ilustrativa de la herramienta':'Imagen ilustrativa de un taller'):(telecom?'Illustrative recreation of the tool':'Illustrative workshop image')));
+    return picture;
+  }
+
+  function renderCases(){
+    const grid=$('#caseGrid');
+    const index=$('#caseIndex');
+    const es=state.lang==='es';
+    index.setAttribute('aria-label',es?'Ir a una muestra de trabajo':'Go to a work sample');
+    index.replaceChildren();
+    grid.replaceChildren();
+    const projects=['audit','advisor','fraudmodel','fraudops'];
+    projects.map(id=>profiles[state.lang].find(c=>c.id===id)).forEach(c=>{
+      const sample=portfolioStudies[c.id][state.lang];
+      const card=elt('article','case-card');
+      card.id='trabajo-'+c.id;
+      card.tabIndex=-1;
+      const jump=elt('a','',sample.label);
+      jump.href='#'+card.id;
+      index.append(jump);
+      const header=elt('div','case-top');
+      const sector=c.id==='audit'?(es?'Tercera línea de defensa':'Third line of defense'):c.sector;
+      header.append(elt('span','case-number',c.org),elt('span','case-tag',sector));
+      const body=elt('div','case-body');
+      body.append(elt('h3','',sample.title));
+      if(sample.result)body.append(elt('p','project-result',sample.result));
+      const overview=elt('dl','project-overview');
+      overview.append(
+        elt('dt','',es?'Mi rol':'My role'),elt('dd','',sample.brief),
+        elt('dt','',es?'Mejora del proceso':'Process improvement'),elt('dd','',sample.process),
+        elt('dt','',es?'Valor para la organización':'Value to the organization'),elt('dd','',sample.summaryValue??sample.value)
+      );
+      body.append(overview);
+      const button=elt('button','case-detail',sample.action);
+      button.type='button';
+      button.setAttribute('aria-haspopup','dialog');
+      button.setAttribute('aria-label',button.textContent+' · '+sample.title);
+      button.addEventListener('click',()=>showModal(c.id));
+      card.append(header,body,sampleVisual(c.id,false),button);
+      grid.append(card);
+    });
+  }
+
+  function showModal(id,preserveFocus=false){
+    const c=profiles[state.lang].find(item=>item.id===id);
+    if(!c)return;
+    const sample=portfolioStudies[id][state.lang],es=state.lang==='es';
+    state.currentCase=id;
+    if(!preserveFocus)state.lastFocus=document.activeElement;
+    state.modalOpen=true;
+    setText($('#modalTitle'),sample.title);
+    const line=es?'Tercera línea de defensa':'Third line of defense';
+    setText($('#modalOrg'),id==='audit'?c.org+' · '+line:c.org);
+    const blocks=$('#modalBlocks');
+    const followUp=elt('section','case-follow-up');
+    if(sample.indicator&&sample.improvement)followUp.append(
+      elt('h3','sample-heading',es?'Indicadores de seguimiento':'Monitoring indicators'),
+      elt('p','sample-role',sample.indicator),
+      elt('h3','sample-heading',es?'Mejora continua':'Continuous improvement'),
+      elt('p','sample-role',sample.improvement)
+    );
+    blocks.replaceChildren(
+      elt('h3','sample-heading',es?'Mi rol y aporte':'My role and contribution'),
+      elt('p','sample-role',sample.role),
+      elt('h3','sample-heading',es?'Mejora del proceso y valor para la organización':'Process improvement and organizational value'),
+      elt('p','sample-role',sample.value),sampleVisual(id,true),
+      followUp
+    );
+    if(sample.criteria){
+      const criteria=elt('section','project-criteria');
+      const list=elt('dl','');
+      sample.criteria.forEach(([name,use])=>list.append(elt('dt','',name),elt('dd','',use)));
+      criteria.append(elt('h3','sample-heading',es?'Criterios de evaluación':'Assessment criteria'),list);
+      blocks.insertBefore(criteria,followUp);
+    }
+    if(sample.recovery){
+      blocks.insertBefore(elt('h3','sample-heading',es?'Seguimiento de pérdidas y recuperaciones':'Loss and recovery tracking'),followUp);
+      blocks.insertBefore(elt('p','sample-role',sample.recovery),followUp);
+    }
+    if(sample.frameworks){
+      const frameworks=elt('section','project-frameworks');
+      const items=elt('ul','');
+      sample.frameworks.forEach(name=>items.append(elt('li','',name)));
+      frameworks.append(elt('h3','sample-heading',sample.frameworkTitle??(es?'Marcos y estándares utilizados':'Frameworks and standards used')),items);
+      blocks.append(frameworks);
+    }
+    if(!followUp.childElementCount)followUp.remove();
+    if(sample.benefit)blocks.prepend(elt('p','case-benefit',sample.benefit));
+    if(sample.result)blocks.insertBefore(elt('p','project-result',sample.result),blocks.children[1]);
+    $('#modalBackdrop').classList.remove('hidden');
+    $('#modalBackdrop').setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    $('#caseModal').scrollTop=0;
+    $('#caseModal').focus();
+  }
   function closeModal(){state.modalOpen=false;$('#modalBackdrop').classList.add('hidden');$('#modalBackdrop').setAttribute('aria-hidden','true');document.body.style.overflow='';state.lastFocus?.focus?.();}
   function renderEducation(){const ds=$('#degreeList'),cs=$('#certGrid');ds.replaceChildren();cs.replaceChildren();education[state.lang].forEach(d=>{const item=elt('article','degree');item.append(elt('div','degree-year',d.year));const cont=elt('div');cont.append(elt('h4','',d.name),elt('p','degree-org',d.org),elt('p','',d.body));item.append(cont);ds.append(item);});certificates[state.lang].forEach(c=>{const item=elt('div','cert-item');const ct=elt('div');ct.append(elt('h4','',c[1]),elt('p','',c[2]));item.append(elt('div','cert-year',c[0]),ct,elt('span','cert-arrow','↗'));cs.append(item);});}
   const compactNetwork=matchMedia('(max-width: 640px)');
@@ -597,7 +764,7 @@
       setMapView(view);
       if(selectedCountry&&view!=='world'&&countries[selectedCountry].region!==view)selectCountry(null);
     }));
-    $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));$('#themeToggle').addEventListener('click',()=>setTheme(state.theme==='light'?'dark':'light'));$$('.chart-tab').forEach(b=>b.addEventListener('click',()=>showChart(b.dataset.chart)));$$('#timelineFilters button').forEach(b=>b.addEventListener('click',()=>applyTimelineFilter(b)));$('#toggleCases').addEventListener('click',()=>{state.allCases=!state.allCases;renderCases();if(state.allCases){$$('.case-card').slice(2).forEach(card=>animateMotion(card,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],320));}});$('#resetGraph').addEventListener('click',()=>{selectNetwork('decisions');});$('#closeModal').addEventListener('click',closeModal);$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal();});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.modalOpen)closeModal();if(e.key==='Tab'&&state.modalOpen){const btn=$('#closeModal');if(!e.shiftKey&&document.activeElement===btn){e.preventDefault();$('#caseModal').focus();}else if(e.shiftKey&&document.activeElement===$('#caseModal')){e.preventDefault();btn.focus();}}});
+    $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));$('#themeToggle').addEventListener('click',()=>setTheme(state.theme==='light'?'dark':'light'));$$('.chart-tab').forEach(b=>b.addEventListener('click',()=>showChart(b.dataset.chart)));$$('#timelineFilters button').forEach(b=>b.addEventListener('click',()=>applyTimelineFilter(b)));$('#resetGraph').addEventListener('click',()=>{selectNetwork('decisions');});$('#closeModal').addEventListener('click',closeModal);$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal();});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.modalOpen)closeModal();if(e.key==='Tab'&&state.modalOpen){const btn=$('#closeModal');if(!e.shiftKey&&document.activeElement===$('.sample-last')){e.preventDefault();btn.focus();}else if(e.shiftKey&&(document.activeElement===$('#caseModal')||document.activeElement===btn)){e.preventDefault();($('#caseModal').querySelector('.sample-last')||btn).focus();}}});
     if(matchMedia('(hover:hover) and (pointer:fine)').matches){const light=$('#cursorLight');window.addEventListener('pointermove',e=>{light.style.transform=`translate(${e.clientX-230}px,${e.clientY-230}px)`;},{passive:true});}
     const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.matches)state.theme='dark';document.documentElement.dataset.theme=state.theme;mq.addEventListener?.('change',e=>{if(!state.themeManuallySet)setTheme(e.matches?'dark':'light')});$('#themeToggle').addEventListener('click',()=>{state.themeManuallySet=true;});
     reducedMotion.addEventListener?.('change',event=>{

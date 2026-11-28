@@ -16,10 +16,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=lectura2">
+  <link rel="stylesheet" href="styles.css?v=riesgo12">
   <title>Jonathan López | Riesgos · Tecnología · Analítica</title>
-  <script async src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script defer src="app.js?v=lectura2"></script>
+  <script async src="assets/d3.min.js"></script>
+  <script defer src="case-studies.js?v=riesgo12"></script>
+  <script defer src="app.js?v=riesgo12"></script>
 </head>
 <body>
 <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
@@ -34,7 +35,7 @@
       <circle cx="52" cy="18" r="2.5" fill="#a6c4ff"/>
     </svg><span class="brand-caption">Jonathan López</span></a>
     <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
-      <a href="#experiencia" data-i18n="nav.experience">Experiencia</a>
+      <a href="#experiencia" data-i18n="nav.experience">Proyectos</a>
       <a href="#internacional" id="internationalNav">Internacional</a>
       <a href="#trayectoria" data-i18n="nav.career">Trayectoria</a>
       <a href="#contacto" data-i18n="contact.title">Contacto</a>
@@ -56,10 +57,15 @@
     <div class="hero-grid shell">
       <div class="hero-copy">
         <h1 id="heroTitle">Jonathan López</h1>
-        <p class="hero-specialty" data-i18n="hero.specialty">Riesgos · Tecnología · Analítica</p>
-        <p class="hero-lead" data-i18n="hero.summary">Experiencia en banca y telecomunicaciones, con foco en auditoría de TI, prevención de fraude y análisis de datos.</p>
+        <p class="hero-specialty" data-i18n="hero.specialty">Gobierno y Transformación Tecnológica | Gestión de Portafolio y Proyectos | IA &amp; Data | Riesgo y Auditoría TI | Banca</p>
+        <div class="hero-profile">
+          <p class="hero-lead" data-i18n="hero.summary">Soy consultor y auditor con más de 12 años de experiencia en gestión de riesgos, auditoría tecnológica, prevención de fraude y dirección de proyectos en los sectores financiero y de telecomunicaciones.</p>
+          <p class="hero-lead" data-i18n="hero.profile1">Mi experiencia en la primera, segunda y tercera línea de defensa me permite conectar la estrategia con la tecnología, los riesgos, los controles y el gobierno para apoyar decisiones y llevar a cabo iniciativas de alto impacto.</p>
+          <p class="hero-lead" data-i18n="hero.profile2">He participado en el diseño y la implementación de soluciones para fortalecer los controles, mejorar la eficiencia operativa, prevenir riesgos y fraude y tomar decisiones basadas en datos.</p>
+          <p class="hero-lead" data-i18n="hero.profile3">Combino visión estratégica, análisis crítico, conocimiento tecnológico y liderazgo colaborativo para convertir riesgos y datos en decisiones concretas que fortalezcan la resiliencia de las organizaciones y generen valor sostenible.</p>
+        </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#experiencia"><span data-i18n="hero.cta">Ver experiencia</span><span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="#experiencia"><span data-i18n="hero.cta">Ver mis proyectos</span><span aria-hidden="true">↗</span></a>
           <a class="btn btn-ghost" href="assets/CV_Jonathan_Lopez_2026_Sin_Referencias.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.download">Ver CV</span><span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -74,15 +80,15 @@
   </section>
   <section id="experiencia" class="section-pad evidence-section dark-section" aria-labelledby="evidenceTitle">
     <div class="shell">
-      <div class="section-heading white-heading"><div><h2 id="evidenceTitle" data-i18n-html="cases.title">Experiencia aplicada</h2></div></div>
+      <div class="section-heading white-heading"><div><h2 id="evidenceTitle" data-i18n-html="cases.title">Muestras de trabajo</h2></div></div>
+      <nav id="caseIndex" class="project-index" aria-label="Ir a una muestra de trabajo"></nav>
       <div class="case-grid" id="caseGrid"></div>
-      <button type="button" id="toggleCases" class="more-cases" aria-controls="caseGrid" aria-expanded="false" data-i18n="cases.showAll">Ver más casos</button>
     </div>
   </section>
   <section id="internacional" class="section-pad international-section" aria-labelledby="internationalTitle">
     <div class="shell">
       <div class="section-heading"><h2 id="internationalTitle">Experiencia internacional</h2></div>
-      <p id="internationalIntro" class="international-intro">He revisado entidades bancarias en cinco países de América y Europa.</p>
+      <p id="internationalIntro" class="international-intro">Jonathan ha revisado entidades bancarias en cinco países de América y Europa.</p>
       <div class="international-layout">
         <div class="international-map"><div class="international-map-layer">
           <img src="assets/world-map.svg" width="760" height="380" loading="lazy" alt="">
@@ -99,11 +105,11 @@
           </div>
         </div>
         <div class="international-detail">
-          <div id="countryOptions" class="country-options"></div>
-          <div aria-live="polite">
-            <h3 id="countryName">Cinco países</h3>
+          <div class="country-caption" aria-live="polite">
+            <h3 id="countryName">Países donde revisé entidades bancarias</h3>
             <p id="countryWork">Selecciona un país en el mapa o en la lista.</p>
           </div>
+          <div id="countryOptions" class="country-options"></div>
         </div>
       </div>
       <div class="international-specialties">
@@ -115,7 +121,7 @@
   </section>
   <section id="explorador" class="section-pad visual-section" aria-labelledby="exploreTitle">
     <div class="shell">
-      <div class="section-heading"><div><h2 id="exploreTitle" data-i18n-html="explore.title">Explora mi experiencia</h2></div></div>
+      <div class="section-heading"><div><h2 id="exploreTitle" data-i18n-html="explore.title">Áreas de experiencia</h2></div></div>
       <div class="chart-selector" role="tablist" aria-label="Visualizaciones">
         <button class="chart-tab active" type="button" data-chart="network" role="tab" aria-selected="true"><span data-i18n="explore.tab1">Red de capacidades</span></button>
         <button class="chart-tab" type="button" data-chart="timeline" role="tab" aria-selected="false"><span data-i18n="explore.tab2">Línea de tiempo</span></button>
@@ -152,7 +158,7 @@
     </div>
   </section>
   <section id="contacto" class="contact-section" aria-labelledby="contactTitle">
-    <div class="shell contact-grid"><div><h2 id="contactTitle" data-i18n-html="contact.title">Contacto</h2><p data-i18n="contact.body">Conversemos sobre consultoría, riesgos, tecnología y analítica.</p><div class="contact-actions"><a class="btn btn-light" href="mailto:jonald_13@hotmail.com?subject=Oportunidad%20profesional%20%E2%80%94%20Jonathan%20L%C3%B3pez"><span data-i18n="contact.email">Iniciar conversación</span><span>↗</span></a><a class="btn btn-outline-light" href="assets/CV_Jonathan_Lopez_2026_Sin_Referencias.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.cv">Consultar CV público</span><span>↓</span></a></div></div></div>
+    <div class="shell contact-grid"><div><h2 id="contactTitle" data-i18n-html="contact.title">Contacto</h2><p data-i18n="contact.body">Contacto para consultoría, riesgos, tecnología y analítica.</p><div class="contact-actions"><a class="btn btn-light" href="mailto:jonald_13@hotmail.com?subject=Oportunidad%20profesional%20%E2%80%94%20Jonathan%20L%C3%B3pez"><span data-i18n="contact.email">Iniciar conversación</span><span>↗</span></a><a class="btn btn-outline-light" href="assets/CV_Jonathan_Lopez_2026_Sin_Referencias.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.cv">Consultar CV público</span><span>↓</span></a></div></div></div>
   </section>
 </main>
 <footer class="footer"><div class="shell footer-line"><span>© <span id="copyrightYear">2026</span> JONATHAN LÓPEZ</span><span data-i18n="footer.based">PERFIL PROFESIONAL · ECUADOR</span><a href="#inicio" data-i18n="footer.top">VOLVER ARRIBA ↑</a></div></footer>
